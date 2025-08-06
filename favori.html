@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISGroup - Favorilərim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #28a745;
+            --danger: #dc3545;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f6fa, #e8ebf3);
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title i {
+            color: var(--primary);
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Favorites Container */
+        .favorites-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .empty-favorites {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+
+        .empty-favorites i {
+            font-size: 5rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .empty-favorites h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .empty-favorites p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Favorites List */
+        .favorites-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .favorite-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .favorite-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .favorite-image {
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .favorite-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .favorite-item:hover .favorite-image img {
+            transform: scale(1.05);
+        }
+
+        .favorite-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .remove-btn {
+            color: var(--danger);
+        }
+
+        .add-to-cart-btn {
+            color: var(--success);
+        }
+
+        .favorite-details {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+            min-height: 48px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .page-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">
+                    <i class="fas fa-heart"></i>
+                    Favorilərim
+                </h1>
+                <p>Seçdiyiniz məhsulların siyahısı</p>
+            </div>
+            
+            <div class="page-actions">
+                <button id="clearAllBtn" class="btn btn-danger">
+                    <i class="fas fa-trash-alt"></i> Hamısını Sil
+                </button>
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Geri Qayıt
+                </a>
+                <a href="sebet.html" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i> Səbətə Keç
+                </a>
+            </div>
+        </div>
+
+        <div class="favorites-container">
+            <div class="favorites-list" id="favoritesList">
+                <div class="favorite-item">
+                    <div class="favorite-image">
+                        <img src="https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Carrara Mərmər">
+                        <div class="favorite-actions">
+                            <button class="action-btn add-to-cart-btn" title="Səbətə əlavə et">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                            <button class="action-btn remove-btn" title="Sil">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="favorite-details">
+                        <div class="product-category">Mərmər</div>
+                        <div class="product-name">Carrara Ağ Mərmər Plitələr</div>
+                        <div class="product-price">85.00 AZN/m²</div>
+                        <div class="product-actions">
+                            <a href="#" class="add-to-cart">Səbətə at</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="favorite-item">
+                    <div class="favorite-image">
+                        <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Travertin Kafel">
+                        <div class="favorite-actions">
+                            <button class="action-btn add-to-cart-btn" title="Səbətə əlavə et">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                            <button class="action-btn remove-btn" title="Sil">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="favorite-details">
+                        <div class="product-category">Kafel</div>
+                        <div class="product-name">Bej Travertin Kafel Kolleksiyası</div>
+                        <div class="product-price">28.50 AZN/m²</div>
+                        <div class="product-actions">
+                            <a href="#" class="add-to-cart">Səbətə at</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="favorite-item">
+                    <div class="favorite-image">
+                        <img src="https://images.unsplash.com/photo-1622372738946-62e02505feb3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Qara Qranit">
+                        <div class="favorite-actions">
+                            <button class="action-btn add-to-cart-btn" title="Səbətə əlavə et">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                            <button class="action-btn remove-btn" title="Sil">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="favorite-details">
+                        <div class="product-category">Qranit</div>
+                        <div class="product-name">Absolut Qara Qranit Plitələr</div>
+                        <div class="product-price">120.00 AZN/m²</div>
+                        <div class="product-actions">
+                            <a href="#" class="add-to-cart">Səbətə at</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="favorite-item">
+                    <div class="favorite-image">
+                        <img src="https://images.unsplash.com/photo-1595425970377-2d8d3a1f1e0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Mozaik">
+                        <div class="favorite-actions">
+                            <button class="action-btn add-to-cart-btn" title="Səbətə əlavə et">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                            <button class="action-btn remove-btn" title="Sil">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="favorite-details">
+                        <div class="product-category">Mozaik</div>
+                        <div class="product-name">Veneziya Mərmər Mozaik Kolleksiyası</div>
+                        <div class="product-price">42.50 AZN/m²</div>
+                        <div class="product-actions">
+                            <a href="#" class="add-to-cart">Səbətə at</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="empty-favorites" id="emptyFavorites">
+                <i class="far fa-heart"></i>
+                <h3>Favoriləriniz boşdur</h3>
+                <p>İstədiyiniz məhsulları seçin və buraya əlavə edin. Favorilərinizdə saxladığınız məhsullar burada görünəcək.</p>
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-store"></i> Alış-verişə davam et
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const favoritesList = document.getElementById('favoritesList');
+        const emptyFavorites = document.getElementById('emptyFavorites');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        
+        // Remove single item
+        document.querySelectorAll('.remove-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const favoriteItem = this.closest('.favorite-item');
+                favoriteItem.style.animation = 'fadeOut 0.5s forwards';
+                
+                setTimeout(() => {
+                    favoriteItem.remove();
+                    checkEmptyFavorites();
+                }, 500);
+            });
+        });
+        
+        // Add to cart from action button
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const favoriteItem = this.closest('.favorite-item');
+                favoriteItem.style.border = '2px solid var(--success)';
+                
+                const productName = favoriteItem.querySelector('.product-name').textContent;
+                showNotification(`"${productName}" səbətə əlavə edildi!`);
+            });
+        });
+        
+        // Add to cart from main button
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const favoriteItem = this.closest('.favorite-item');
+                favoriteItem.style.border = '2px solid var(--success)';
+                
+                const productName = favoriteItem.querySelector('.product-name').textContent;
+                showNotification(`"${productName}" səbətə əlavə edildi!`);
+            });
+        });
+        
+        // Clear all favorites
+        clearAllBtn.addEventListener('click', function() {
+            if(favoritesList.children.length > 0) {
+                if(confirm('Favorilərinizdən bütün məhsulları silmək istədiyinizə əminsiniz?')) {
+                    favoritesList.style.animation = 'fadeOut 0.5s forwards';
+                    
+                    setTimeout(() => {
+                        favoritesList.innerHTML = '';
+                        checkEmptyFavorites();
+                        showNotification('Bütün favorilər silindi!');
+                    }, 500);
+                }
+            }
+        });
+        
+        // Check if favorites are empty
+        function checkEmptyFavorites() {
+            if(favoritesList.children.length === 0) {
+                favoritesList.style.display = 'none';
+                emptyFavorites.style.display = 'block';
+                clearAllBtn.style.display = 'none';
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notif => notif.remove());
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add styles dynamically
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .notification {
+                    position: fixed;
+                    bottom: 30px;
+                    right: 30px;
+                    background: var(--success);
+                    color: white;
+                    border-radius: 8px;
+                    padding: 15px 25px;
+                    box-shadow: var(--shadow);
+                    z-index: 1000;
+                    animation: slideIn 0.5s, fadeOut 0.5s 2.5s forwards;
+                }
+                
+                .notification-content {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+                
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+            
+            // Remove notification after animation
+            setTimeout(() => {
+                notification.remove();
+                style.remove();
+            }, 3000);
+        }
+        
+        // Add fadeOut animation to CSS
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

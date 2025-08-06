@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISGroup - Çatdırılma Şərtləri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f6fa, #e8ebf3);
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+         /* ÜST BAR */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .top-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons a {
+            margin-left: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 38px;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 50px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            padding-right: 40px;
+            width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 25px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .hamburger-menu span {
+            height: 3px;
+            width: 100%;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 98px;
+            left: -300px;
+            width: 280px;
+            height: calc(100vh - 98px);
+            background: white;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu .nav-links {
+            flex-direction: column;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .mobile-menu .nav-links {
+                display: flex !important;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+        }
+
+
+        /* DELIVERY PAGE CONTENT */
+        .delivery-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .delivery-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .delivery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .card-content {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .note-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .note-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #e65100;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .contact-icon {
+            color: var(--secondary);
+            font-size: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-circle:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-content {
+                padding: 10px 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger-menu {
+                display: flex;
+            }
+            
+            .search-box input {
+                width: 180px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .delivery-container {
+                padding: 25px 20px;
+            }
+            
+            .delivery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+
+
+
+
+      <!-- ÜST BAR -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-links">
+                <a href="catdirilma.html">Çatdırılma</a>
+                <a href="geri .html">Geri qaytarılma</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <a href="index.html" class="logo">RISGroup</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Ana səhifə</a></li>
+                <li><a href="#">Məhsullar</a></li>
+                <li><a href="isler.html">Görülən işlər</a></li>
+                <li><a href="about.html">Haqqımızda</a></li>
+                <li><a href="elaqe.html">Əlaqə</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Məhsul axtar...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+
+
+                <a href="favori.html" id="wishlist-btn1">
+                    <i class="far fa-heart"></i>
+              
+                </a>
+                <a href="sebet.html" id="cart-btn1">
+                    <i class="fas fa-shopping-cart"></i>
+                   
+                </a>
+             
+
+
+                <button class="btn btn-primary" id="login-btn">Giriş / Qeydiyyat</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="nav-links">
+            <li><a href="index.html">Ana səhifə</a></li>
+            <li><a href="#">Məhsullar</a></li>
+            <li><a href="isler.html">Görülən işlər</a></li>
+            <li><a href="about.html">Haqqımızda</a></li>
+            <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- DELIVERY CONTENT -->
+    <div class="container">
+        <div class="delivery-container">
+            <h1 class="section-title">Çatdırılma Şərtləri</h1>
+            
+            <div class="delivery-grid">
+                <div class="delivery-card">
+                    <div class="card-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="card-title">Əhatə Dairəsi</h3>
+                    <p class="card-content">Çatdırılma xidmətimiz Bakı və bütün Azərbaycan ərazisində mövcuddur. Ən ucqar kəndlərə də sifarişlərinizi təhvil veririk.</p>
+                </div>
+                
+                <div class="delivery-card">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="card-title">Çatdırılma Müddəti</h3>
+                    <p class="card-content">Bakı daxilində sifarişlər 1 iş günü ərzində, bölgələrə isə 2-5 iş günü ərzində çatdırılır. Təcili sifarişlər üçün əlavə xidmət mövcuddur.</p>
+                </div>
+                
+                <div class="delivery-card">
+                    <div class="card-icon">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <h3 class="card-title">Çatdırılma Haqqı</h3>
+                    <p class="card-content">Bakı daxilində 50 AZN və yuxarı sifarişlər üçün çatdırılma pulsuzdur. 50 AZN-dən aşağı sifarişlər üçün çatdırılma haqqı 3 AZN-dir.</p>
+                </div>
+                
+                <div class="delivery-card">
+                    <div class="card-icon">
+                        <i class="fas fa-business-time"></i>
+                    </div>
+                    <h3 class="card-title">Çatdırılma Saatları</h3>
+                    <p class="card-content">Hər gün saat 10:00–20:00 arası çatdırılma xidməti göstəririk. Şənbə və bazar günləri də xidmətimiz aktivdir.</p>
+                </div>
+            </div>
+            
+            <div class="note-box">
+                <div class="note-title">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Əhəmiyyətli Qeyd</h3>
+                </div>
+                <p>Kuryer sifariş ünvanına çatdıqda zəng edəcək. Zəhmət olmasa, sifariş vaxtı qeyd etdiyiniz nömrəni açıq saxlayın. Əgər kuryerlə əlaqə saxlana bilməzsə, sifarişiniz növbəti günə təxirə salınacaq.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>RISGroup</h3>
+                    <p>Tikinti materialları bazarının aparıcı təchizatçısı. 15 ildən çox təcrübə ilə ən keyfiyyətli məhsulları sizə təqdim edirik.</p>
+                    <div class="footer-social">
+                        <a href="#"><div class="social-circle"><i class="fab fa-facebook-f"></i></div></a>
+                        <a href="#"><div class="social-circle"><i class="fab fa-instagram"></i></div></a>
+                        <a href="#"><div class="social-circle"><i class="fab fa-twitter"></i></div></a>
+                        <a href="#"><div class="social-circle"><i class="fab fa-linkedin-in"></i></div></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Səhifələr</h3>
+                    <div class="footer-links">
+                        <a href="index.html">Ana Səhifə</a>
+                        <a href="#">Məhsullar</a>
+                        <a href="isler.html">Görülən İşlər</a>
+                        <a href="about.html">Haqqımızda</a>
+                        <a href="elaqe.html">Əlaqə</a>
+                        <a href="#" class="active">Çatdırılma</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kateqoriyalar</h3>
+                    <div class="footer-links">
+                        <a href="#">Mərmər</a>
+                        <a href="#">Kafel</a>
+                        <a href="#">Keramoqranit</a>
+                        <a href="#">Qranit</a>
+                        <a href="#">Metlax</a>
+                        <a href="#">Travertin</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Əlaqə</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>Bakı şəhəri, Nərimanov rayonu, F. Xəlilov küç. 15</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div>+994 12 345 67 89</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>info@risgroup.az</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div>B.e - Ş.b: 09:00 - 19:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 RISGroup. Bütün hüquqlar qorunur. Məhsulların keyfiyyəti və çatdırılma şərtləri Azərbaycan Respublikasının qanunvericiliyi ilə tənzimlənir.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger-menu');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Active link in mobile menu
+        const mobileLinks = document.querySelectorAll('.mobile-menu .nav-links a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISGroup - Sifarişi Rəsmiləşdir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #28a745;
+            --danger: #dc3545;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f6fa, #e8ebf3);
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Checkout Header */
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0 20px;
+        }
+
+        .checkout-title {
+            font-size: 2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .checkout-title i {
+            color: var(--primary);
+        }
+
+        .steps {
+            display: flex;
+            gap: 30px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+
+        .step.active {
+            color: var(--primary);
+        }
+
+        /* Checkout Content */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Customer Information */
+        .checkout-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .section-header i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .required::after {
+            content: '*';
+            color: var(--danger);
+            margin-left: 4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 90, 205, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-method {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-method.active {
+            border-color: var(--primary);
+            background: rgba(106, 90, 205, 0.05);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .payment-method .name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .payment-method .desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .summary-header i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .products-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+
+        .product-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .product-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .terms {
+            margin: 25px 0;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .terms label {
+            display: flex;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .secure-payment {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .secure-payment i {
+            color: var(--success);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .checkout-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .steps {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            
+            .step span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="checkout-header">
+            <h1 class="checkout-title">
+                <i class="fas fa-file-invoice-dollar"></i>
+                Sifarişi Rəsmiləşdir
+            </h1>
+            <div class="steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <span>Məlumatlar</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <span>Ödəniş</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span>Təsdiq</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-container">
+            <div class="checkout-form">
+                <div class="checkout-section">
+                    <div class="section-header">
+                        <i class="fas fa-user"></i>
+                        <h2 class="section-title">Müştəri Məlumatları</h2>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="required">Ad</label>
+                            <input type="text" id="firstName" placeholder="Adınızı daxil edin">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="required">Soyad</label>
+                            <input type="text" id="lastName" placeholder="Soyadınızı daxil edin">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="required">E-poçt</label>
+                            <input type="email" id="email" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="required">Telefon</label>
+                            <input type="tel" id="phone" placeholder="+994 XX XXX XX XX">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checkout-section">
+                    <div class="section-header">
+                        <i class="fas fa-truck"></i>
+                        <h2 class="section-title">Çatdırılma Ünvanı</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address" class="required">Ünvan</label>
+                        <input type="text" id="address" placeholder="Küçə, ev, mənzil">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city" class="required">Şəhər</label>
+                            <select id="city">
+                                <option value="">Seçin</option>
+                                <option value="baku">Bakı</option>
+                                <option value="sumgait">Sumqayıt</option>
+                                <option value="ganja">Gəncə</option>
+                                <option value="mingachevir">Mingəçevir</option>
+                                <option value="other">Digər</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="postal">Poçt indeksi</label>
+                            <input type="text" id="postal" placeholder="AZ1000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Əlavə qeydlər</label>
+                        <textarea id="notes" rows="3" placeholder="Çatdırılma ilə bağlı əlavə tələblər..."></textarea>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="sameAddress">
+                        <label for="sameAddress">Fakturaya çıxarış ünvanı çatdırılma ünvanı ilə eynidir</label>
+                    </div>
+                </div>
+                
+                <div class="checkout-section">
+                    <div class="section-header">
+                        <i class="fas fa-credit-card"></i>
+                        <h2 class="section-title">Ödəniş Metodu</h2>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method active">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div class="name">Qapıda Nağd</div>
+                            <div class="desc">Çatdırılmada nağd ödəniş</div>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-cc-visa"></i>
+                            <div class="name">Kartla Ödəniş</div>
+                            <div class="desc">Onlayn təhlükəsiz ödəniş</div>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fas fa-university"></i>
+                            <div class="name">Bank Köçürməsi</div>
+                            <div class="desc">Əvvəlcədən ödəniş</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="margin-top: 25px;">
+                        <div class="form-group">
+                            <label for="cardName">Kart üzərindəki ad</label>
+                            <input type="text" id="cardName" placeholder="Ad Soyad">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardNumber">Kart nömrəsi</label>
+                            <input type="text" id="cardNumber" placeholder="XXXX XXXX XXXX XXXX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Son istifadə tarixi</label>
+                            <input type="text" id="expiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="XXX">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <div class="summary-header">
+                    <i class="fas fa-receipt"></i>
+                    <h3 class="summary-title">Sifariş Xülasəsi</h3>
+                </div>
+                
+                <div class="products-list">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Carrara Mərmər">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Carrara Ağ Mərmər</div>
+                            <div class="product-info">
+                                <div>15 m² x 85.00 AZN</div>
+                                <div class="product-price">1,275.00 AZN</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Travertin Kafel">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Bej Travertin Kafel</div>
+                            <div class="product-info">
+                                <div>35 m² x 28.50 AZN</div>
+                                <div class="product-price">997.50 AZN</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1622372738946-62e02505feb3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Qara Qranit">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Absolut Qara Qranit</div>
+                            <div class="product-info">
+                                <div>8 m² x 120.00 AZN</div>
+                                <div class="product-price">960.00 AZN</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Məhsulların cəmi:</span>
+                    <span>3,232.50 AZN</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Çatdırılma:</span>
+                    <span>Pulsuz</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Endirim (10%):</span>
+                    <span>-323.25 AZN</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>Yekun Məbləğ:</span>
+                    <span>2,909.25 AZN</span>
+                </div>
+                
+                <div class="terms">
+                    <label>
+                        <input type="checkbox" required>
+                        <span>Mən <a href="#" style="color: var(--primary);">istifadəçi razılaşmasını</a> və <a href="#" style="color: var(--primary);">məxfilik siyasətini</a> oxudum və qəbul edirəm</span>
+                    </label>
+                </div>
+                
+                <button class="btn btn-primary place-order-btn">
+                    <i class="fas fa-lock"></i> SİFARİŞİ TƏSDİQ EDİN
+                </button>
+                
+                <div class="secure-payment">
+                    <i class="fas fa-lock"></i>
+                    <span>SSL ilə qorunur • 100% Təhlükəsiz Ödəniş</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Payment method selection
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', () => {
+                paymentMethods.forEach(m => m.classList.remove('active'));
+                method.classList.add('active');
+                
+                // Show/hide card details based on selection
+                const cardDetails = document.querySelector('.form-row');
+                if(method.querySelector('.name').textContent === 'Kartla Ödəniş') {
+                    cardDetails.style.display = 'flex';
+                } else {
+                    cardDetails.style.display = 'none';
+                }
+            });
+        });
+        
+        // Initially hide card details
+        document.querySelector('.form-row').style.display = 'none';
+        
+        // Place order button
+        const placeOrderBtn = document.querySelector('.place-order-btn');
+        placeOrderBtn.addEventListener('click', () => {
+            // Validate form
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if(!field.value) {
+                    isValid = false;
+                    field.style.borderColor = 'var(--danger)';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if(isValid) {
+                // Simulate successful order
+                alert('Sifarişiniz uğurla qəbul edildi! Təşəkkür edirik!');
+                // In real scenario, redirect to success page
+            } else {
+                alert('Zəhmət olmasa bütün tələb olunan sahələri doldurun.');
+            }
+        });
+        
+        // Auto format phone number
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                value = '+' + value;
+            }
+            if (value.length > 4) {
+                value = value.substring(0, 4) + ' ' + value.substring(4);
+            }
+            if (value.length > 7) {
+                value = value.substring(0, 7) + ' ' + value.substring(7);
+            }
+            if (value.length > 10) {
+                value = value.substring(0, 10) + ' ' + value.substring(10);
+            }
+            if (value.length > 13) {
+                value = value.substring(0, 13) + ' ' + value.substring(13);
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>

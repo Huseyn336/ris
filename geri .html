@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISGroup - Çatdırılma Şərtləri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f6fa, #e8ebf3);
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+         /* ÜST BAR */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .top-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons a {
+            margin-left: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 38px;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 50px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            padding-right: 40px;
+            width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 25px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .hamburger-menu span {
+            height: 3px;
+            width: 100%;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 98px;
+            left: -300px;
+            width: 280px;
+            height: calc(100vh - 98px);
+            background: white;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu .nav-links {
+            flex-direction: column;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .mobile-menu .nav-links {
+                display: flex !important;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+        /* MAIN CONTENT */
+        .returns-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin: 40px 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="white" opacity="0.9"/><path d="M0,50 L100,50 M50,0 L50,100" stroke="%23f5f7fa" stroke-width="2"/></svg>');
+            background-size: 30px 30px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .returns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .return-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .return-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .card-content {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .note-box {
+            background: #f0f4f8;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .note-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: var(--primary);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+        
+        .step-text {
+            font-weight: 500;
+            max-width: 200px;
+            margin: 0 auto;
+            color: var(--dark);
+        }
+        
+        /* FAQ SECTION */
+        .faq-section {
+            margin-top: 60px;
+        }
+        
+        .faq-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin: 40px 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="white" opacity="0.9"/><path d="M0,50 L100,50 M50,0 L50,100" stroke="%23f5f7fa" stroke-width="2"/></svg>');
+            background-size: 30px 30px;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eaeaea;
+        }
+        
+        .faq-question {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+        
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .faq-item.active .faq-question {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px 25px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+            color: white;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-card p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-btn {
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 30px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .returns-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .returns-container, .faq-container {
+                padding: 25px 20px;
+            }
+        }
+        
+        /* Material Icons */
+        .material-icons {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 24px;
+        }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .contact-icon {
+            color: var(--secondary);
+            font-size: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-circle:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-content {
+                padding: 10px 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger-menu {
+                display: flex;
+            }
+            
+            .search-box input {
+                width: 180px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .delivery-container {
+                padding: 25px 20px;
+            }
+            
+            .delivery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+
+
+
+
+      <!-- ÜST BAR -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-links">
+                <a href="catdirilma.html">Çatdırılma</a>
+                <a href="geri .html">Geri qaytarılma</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <a href="index.html" class="logo">RISGroup</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Ana səhifə</a></li>
+                <li><a href="#">Məhsullar</a></li>
+                <li><a href="isler.html">Görülən işlər</a></li>
+                <li><a href="about.html">Haqqımızda</a></li>
+                <li><a href="elaqe.html">Əlaqə</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Məhsul axtar...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+
+
+                <a href="favori.html" id="wishlist-btn1">
+                    <i class="far fa-heart"></i>
+              
+                </a>
+                <a href="sebet.html" id="cart-btn1">
+                    <i class="fas fa-shopping-cart"></i>
+                   
+                </a>
+             
+
+
+                <button class="btn btn-primary" id="login-btn">Giriş / Qeydiyyat</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="nav-links">
+            <li><a href="index.html">Ana səhifə</a></li>
+            <li><a href="#">Məhsullar</a></li>
+            <li><a href="isler.html">Görülən işlər</a></li>
+            <li><a href="about.html">Haqqımızda</a></li>
+            <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+    </div>
+
+
+
+
+
+
+
+
+    
+
+    <div class="container">
+        <!-- Geri Qaytarılma Section -->
+        <div class="returns-container">
+            <h1 class="section-title">Mərmər & Kafel Geri Qaytarılma Şərtləri</h1>
+            
+            <div class="returns-grid">
+                <div class="return-card">
+                    <div class="card-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3 class="card-title">Ölçü Dəqiqliyi</h3>
+                    <p class="card-content">Kəsilmiş və ya ölçüsünə görə hazırlanmış mərmər/kafel məhsulları yalnız istehsal xətası olduğu təqdirdə geri qaytarıla bilər. Standart ölçülü məhsullar üçün geri qaytarma mümkündür.</p>
+                </div>
+                
+                <div class="return-card">
+                    <div class="card-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3 class="card-title">Orijinal Qablaşdırma</h3>
+                    <p class="card-content">Məhsul orijinal qablaşdırmasında, zədələnməmiş və istifadə edilməmiş şəkildə olmalıdır. Qoruyucu materiallar çıxarılmamalıdır.</p>
+                </div>
+                
+                <div class="return-card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="card-title">Müddət</h3>
+                    <p class="card-content">Alınan məhsulu 7 iş günü ərzində geri qaytara bilərsiniz. Xüsusi sifarişlə hazırlanan məhsullar üçün geri qaytarma müddəti 3 iş günüdür.</p>
+                </div>
+            </div>
+            
+            <div class="note-box">
+                <div class="note-title">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>Xüsusi Qeydlər</h3>
+                </div>
+                <p>Kəsilmiş, kəşiyi hazırlanmış və ya montaj edilmiş mərmər/kafel məhsulları geri qaytarıla bilməz. Yalnız orijinal qablaşdırmasında və istifadə edilməmiş məhsullar geri qəbul edilir. Sifariş zamanı rəng seçimi müştərinin məsuliyyətindədir - rəng fərqliliyi əsasında geri qaytarma mümkün deyil.</p>
+            </div>
+            
+            <h2 style="text-align: center; margin: 40px 0 30px; color: var(--dark);">Geri Qaytarma Prosesi</h2>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-circle">1</div>
+                    <div class="step-text">Müştəri Xidmətləri ilə Əlaqə</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <div class="step-text">Qaytarma Müraciətinin Təsdiqi</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <div class="step-text">Məhsulun Geri Göndərilməsi</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <div class="step-text">Yoxlama və Geri Ödəniş</div>
+                </div>
+            </div>
+            
+            <div class="contact-card">
+                <h3>Hər Hansı Sualınız Var?</h3>
+                <p>Mərmər və kafel məhsullarının geri qaytarılması ilə bağlı suallarınız üçün müştəri xidmətləri komandamız sizə kömək etməyə hazırdır</p>
+                <a href="elaqe.html" class="contact-btn">
+                    <i class="fas fa-phone-alt"></i> Əlaqə Saxlayın
+                </a>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <div class="faq-container">
+            <h1 class="section-title">Mərmər & Kafel Satışı - Tez-tez Verilən Suallar</h1>
+            
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="fas fa-question-circle"></i> Kəsilmiş mərmər məhsulunu geri qaytara bilərəmmi?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Xüsusi ölçülərə görə kəsilmiş mərmər məhsulları yalnız istehsal qüsuru olduqda geri qaytarıla bilər. Əgər məhsul müştəri tərəfindən təyin edilən ölçülərə uyğun hazırlanıbsa, geri qaytarma mümkün deyildir.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="fas fa-question-circle"></i> Kafel plitələrin rəngi kataloqdan fərqlidir - nə edim?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Rəng fərqliliyi təbii materiallarda normal haldır. Biz sifarişdən əvvəl fiziki nümunə göstərməyi təklif edirik. Çatdırılmadan sonra rəng fərqi müşahidə edilərsə, məhsul istifadə edilmədiyi təqdirdə 48 saat ərzində geri qaytara bilərsiniz.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="fas fa-question-circle"></i> Məhsulda kiçik çat gördüm - nə etməliyəm?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Çatdırılmadan dərhal sonra məhsulda qüsur aşkar etsəniz, 24 saat ərzində müştəri xidmətlərinə müraciət edin. Ekspert komandamız yoxlama aparacaq və lazım gələrsə məhsulu dəyişdirəcək.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="fas fa-question-circle"></i> Kafel plitələrin miqdarını səhv hesabladım - artıqları geri qaytara bilərəmmi?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Orijinal qablaşdırmasında, zədələnməmiş və istifadə edilməmiş artıq plitələri 7 iş günü ərzində geri qaytara bilərsiniz. Qablaşdırma açılmışsa, geri qaytarma mümkün deyildir.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="fas fa-question-circle"></i> Mərmər məhsulunun səthi mənə uyğun deyil - dəyişdirmək mümkündürmü?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Mərmər səthinin təbii naxışı hər parçada fərqlidir. Əgər sifariş zamanı konkret nümunə göstərilməyibsə, səth naxışına görə dəyişdirmə mümkün deyildir. Sifarişdən əvvəl fiziki nümunə seçməyinizi tövsiyə edirik.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="fas fa-question-circle"></i> Geri qaytarma zamanı çatdırılma haqqı geri qaytarılır?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>İlkin çatdırılma haqqı geri qaytarılmır. Ancaq məhsulda istehsal qüsuru aşkar edilərsə, çatdırılma haqqı da daxil olmaqla bütün məbləğ geri qaytarılır. Məhsulu geri göndərmə xərcləri şirkətimiz tərəfindən ödənilir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Toggle functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close other open items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Simple animation for process steps
+        const steps = document.querySelectorAll('.step');
+        
+        function animateSteps() {
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateY(0)';
+                }, index * 300);
+            });
+        }
+        
+        // Initialize step animation
+        window.addEventListener('load', () => {
+            steps.forEach(step => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            setTimeout(animateSteps, 500);
+        });
+    </script>
+</
+
+
+
+
+
+
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>RISGroup</h3>
+                    <p>Tikinti materialları bazarının aparıcı təchizatçısı. 15 ildən çox təcrübə ilə ən keyfiyyətli məhsulları sizə təqdim edirik.</p>
+                    <div class="footer-social">
+                        <a href="#"><div class="social-circle"><i class="fab fa-facebook-f"></i></div></a>
+                        <a href="#"><div class="social-circle"><i class="fab fa-instagram"></i></div></a>
+                        <a href="#"><div class="social-circle"><i class="fab fa-twitter"></i></div></a>
+                        <a href="#"><div class="social-circle"><i class="fab fa-linkedin-in"></i></div></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Səhifələr</h3>
+                    <div class="footer-links">
+                        <a href="index.html">Ana Səhifə</a>
+                        <a href="#">Məhsullar</a>
+                        <a href="isler.html">Görülən İşlər</a>
+                        <a href="about.html">Haqqımızda</a>
+                        <a href="elaqe.html">Əlaqə</a>
+                        <a href="#" class="active">Çatdırılma</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kateqoriyalar</h3>
+                    <div class="footer-links">
+                        <a href="#">Mərmər</a>
+                        <a href="#">Kafel</a>
+                        <a href="#">Keramoqranit</a>
+                        <a href="#">Qranit</a>
+                        <a href="#">Metlax</a>
+                        <a href="#">Travertin</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Əlaqə</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>Bakı şəhəri, Nərimanov rayonu, F. Xəlilov küç. 15</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div>+994 12 345 67 89</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>info@risgroup.az</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div>B.e - Ş.b: 09:00 - 19:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 RISGroup. Bütün hüquqlar qorunur. Məhsulların keyfiyyəti və çatdırılma şərtləri Azərbaycan Respublikasının qanunvericiliyi ilə tənzimlənir.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger-menu');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Active link in mobile menu
+        const mobileLinks = document.querySelectorAll('.mobile-menu .nav-links a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

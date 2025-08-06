@@ -1,0 +1,334 @@
+      * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+
+    :root {
+      --primary: #003366;
+      --secondary: #8b4513;
+      --accent: #c0a080;
+      --light: #f5f5f5;
+      --dark: #333;
+      --gray: #777;
+    }
+
+  
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 15px;
+    }
+
+    .header {
+      background: var(--primary);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-menu li {
+      margin: 0 15px;
+    }
+
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-bottom: 50px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--accent);
+      color: white;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #a88a60;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-page {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 80px;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-gallery {
+      flex: 1;
+    }
+
+    .main-image img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 10px;
+    }
+
+    .thumbnail {
+      flex: 1;
+      border: 1px solid #ddd;
+      padding: 5px;
+      border-radius: 4px;
+      background: #f9f9f9;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .thumbnail:hover,
+    .thumbnail.active {
+      border-color: var(--accent);
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .product-subtitle {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+
+    .product-price {
+      font-size: 24px;
+      color: var(--secondary);
+      font-weight: bold;
+      margin-bottom: 25px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 20px;
+    }
+
+    .option-title {
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .option-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .option-btn {
+      padding: 8px 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      background: white;
+      transition: 0.3s;
+    }
+
+    .option-btn:hover,
+    .option-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .quantity-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      background: #f1f1f1;
+      border: none;
+      cursor: pointer;
+    }
+
+    .quantity-input {
+      width: 60px;
+      height: 40px;
+      text-align: center;
+      font-size: 16px;
+      border: 1px solid #ccc;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .product-details {
+      margin-top: 40px;
+    }
+
+    .details-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .details-content p {
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .spec-item {
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+
+    .features-section {
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 40px;
+      color: var(--primary);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 992px) {
+      .product-page {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        height: 400px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+

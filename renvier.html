@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RİS Group | Premium Mermer Kafel Satışı</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+
+
+
+  <style>
+    :root {
+      --primary: #6a5acd;
+      --primary-dark: #5649b0;
+      --secondary: #d4af37;
+      --dark: #2c2c54;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --success: #28a745;
+      --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      color: #333;
+      overflow-x: hidden;
+      padding-top: 60px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ÜST BAR */
+    .top-bar {
+      background: var(--dark);
+      color: white;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1001;
+    }
+
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-links a {
+      margin-right: 15px;
+      transition: var(--transition);
+    }
+
+    .top-links a:hover {
+      color: var(--secondary);
+    }
+
+    .social-icons a {
+      margin-left: 12px;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      color: var(--secondary);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: white;
+      box-shadow: var(--shadow);
+      position: fixed;
+      top: 38px;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 50px;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-icons i {
+      font-size: 1.2rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-icons i:hover {
+      color: var(--primary);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: 5px;
+      right: -5px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 8px 15px;
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      padding-right: 40px;
+      width: 250px;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .search-box button {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+    }
+
+    /* Hamburger Menu */
+    .hamburger-menu {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 25px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 1002;
+    }
+
+    .hamburger-menu span {
+      height: 3px;
+      width: 100%;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger-menu.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger-menu.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-menu.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 98px;
+      left: -300px;
+      width: 280px;
+      height: calc(100vh - 98px);
+      background: white;
+      box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+      transition: var(--transition);
+      overflow-y: auto;
+    }
+
+    .mobile-menu.active {
+      left: 0;
+    }
+
+    .mobile-menu .nav-links {
+      flex-direction: column;
+      padding: 20px;
+      gap: 15px;
+    }
+
+    @media (max-width: 992px) {
+      .mobile-menu .nav-links {
+        display: flex !important;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+    }
+
+
+
+
+
+
+
+/* ===== PRODUCT PAGE ===== */
+.product-page {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    margin-top: 100px;
+    padding-bottom: 80px;
+    align-items: flex-start;
+}
+
+/* PRODUCT GALLERY */
+.product-gallery {
+    flex: 1;
+    min-width: 300px;
+}
+
+.product-gallery .main-image {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.product-gallery .main-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.thumbnail {
+    width: 70px;
+    height: 70px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail.active {
+    border-color: var(--primary);
+}
+
+/* PRODUCT INFO */
+.product-info {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.product-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+}
+
+.product-subtitle {
+    font-size: 1rem;
+    color: var(--gray);
+}
+
+.product-price {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.price-unit {
+    font-size: 1rem;
+    color: var(--gray);
+}
+
+/* OPTIONS */
+.selection-options {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.option-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--dark);
+}
+
+.option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.option-btn {
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    color: #333;
+    font-weight: 500;
+}
+
+.option-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.option-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* QUANTITY SELECTOR */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    font-weight: bold;
+}
+
+.quantity-btn:hover {
+    background: var(--primary-dark);
+}
+
+.quantity-input {
+    width: 70px;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.add-to-cart {
+    background: var(--dark);
+    color: white;
+}
+
+.add-to-cart:hover {
+    background: #1d1d3f;
+}
+
+.buy-now {
+    background: var(--secondary);
+    color: white;
+}
+
+.buy-now:hover {
+    background: #b79b30;
+}
+
+/* PRODUCT DETAILS */
+.product-details {
+    margin-top: 40px;
+}
+
+.details-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--primary);
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+}
+
+.details-content p {
+    margin-bottom: 10px;
+    line-height: 1.8;
+    color: #555;
+    font-size: 1rem;
+}
+
+/* SPECS GRID */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.spec-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.spec-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--dark);
+}
+
+.spec-value {
+    color: #666;
+}
+
+/* ===== FEATURES SECTION ===== */
+.features-section {
+    background: #f5f6fa;
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.feature-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.feature-card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .product-page {
+        flex-direction: column;
+    }
+
+    .product-gallery,
+    .product-info {
+        width: 100%;
+    }
+
+    .nav-icons .search-box input {
+        width: 160px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+  /* MƏHSULLAR */
+        .products-section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .product-img {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-action {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .product-action:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-category {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-btn {
+            width: 100%;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .product-btn:hover {
+            background: var(--primary-dark);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-links a i {
+            width: 20px;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: flex;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            .categories-sidebar,
+            .slider-container,
+            .ads-sidebar {
+                width: 100%;
+            }
+
+            .category-header {
+                cursor: pointer;
+            }
+
+            .category-toggle {
+                display: block;
+            }
+
+            .slider-additional {
+                display: block;
+            }
+
+            .logo {
+                margin-left: 54px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                display: none;
+            }
+
+            .nav-icons {
+                gap: 15px;
+                margin-right: 17px;
+            }
+
+            .slider-container {
+                height: 300px;
+            }
+
+            .product-card {
+                max-width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+         
+
+            .social-icons {
+                margin: 0 auto;
+            }
+
+            .nav-icons .btn-primary {
+                display: none;
+            }
+
+            .slider-container {
+                height: 250px;
+            }
+
+            .status-circle {
+                width: 50px;
+                height: 50px;
+            }
+
+            .status-circle img {
+                width: 20px;
+                height: 20px;
+            }
+
+            .status-text {
+                font-size: 0.65rem;
+            }
+        }
+
+/* MƏHSULLAR */
+.mehsul-bolmesi {
+    padding: 40px 0;
+}
+
+.bolme-basligi {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.bolme-basligi::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: var(--primary);
+}
+
+.mehsul-sabiti {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.mehsul-karti {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+}
+
+.mehsul-karti:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.yeni-teq {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    z-index: 2;
+}
+
+.mehsul-sekli {
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mehsul-sekli img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.mehsul-karti:hover .mehsul-sekli img {
+    transform: scale(1.05);
+}
+
+.emeliyyatlar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2;
+}
+
+.emeliyyat-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.emeliyyat-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.melumatlar {
+    padding: 15px;
+}
+
+.kateqoriya {
+    color: var(--gray);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.mehsul-basliq {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--dark);
+    height: 40px;
+    overflow: hidden;
+}
+
+.duyme {
+    width: 100%;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.duyme:hover {
+    background: var(--primary-dark);
+}
+
+.detallar {
+    margin-bottom: 10px;
+}
+
+.detal-elementi {
+    font-size: 0.85rem;
+}
+
+.duymeler {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.duyme-bloku {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Düymələr arasında boşluq */
+}
+
+.duyme-sebet,
+.duyme-hemen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #6a5acd; /* Violet */
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Segoe UI', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.duyme-sebet:hover,
+.duyme-hemen:hover {
+  background-color: #5b4acb; /* Hover effekti */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.duyme-sebet i,
+.duyme-hemen i {
+  font-size: 1.2rem; /* İkon ölçüsü */
+}
+
+
+
+
+    
+  </style>
+
+<style></style>
+
+</head>
+
+<body>
+  <!-- ÜST BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-links">
+        <a href="catdirilma.html">Çatdırılma</a>
+        <a href="geri .html">Geri qaytarılma</a>
+      </div>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <div class="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <a href="index.html" class="logo">RISGroup</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Ana səhifə</a></li>
+        <li><a href="#">Məhsullar</a></li>
+        <li><a href="isler.html">Görülən işlər</a></li>
+        <li><a href="about.html">Haqqımızda</a></li>
+        <li><a href="elaqe.html">Əlaqə</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <div class="search-box">
+          <input type="text" placeholder="Məhsul axtar...">
+          <button><i class="fas fa-search"></i></button>
+        </div>
+        <a href="#" id="wishlist-btn">
+          <i class="far fa-heart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="#" id="cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+     
+        <button class="btn btn-primary" id="login-btn">Giriş / Qeydiyyat</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul class="nav-links">
+      <li><a href="index.html">Ana səhifə</a></li>
+      <li><a href="#">Məhsullar</a></li>
+      <li><a href="isler.html">Görülən işlər</a></li>
+      <li><a href="about.html">Haqqımızda</a></li>
+      <li><a href="elaqe.html">Əlaqə</a></li>
+      <!-- Additional main pages -->
+
+    </ul>
+  </div>
+
+
+  <!-- Product Section -->
+  <div class="container">
+    <div id="product" class="product-page">
+      <!-- Product Gallery -->
+      <div class="product-gallery">
+
+
+        <div class="main-image">
+          <img
+            src="img/14.jpg"
+            alt="Carrara Beyaz Mermer Kafel" id="mainImage">
+        </div>
+
+
+
+
+
+
+
+
+
+
+        <div class="thumbnails">
+
+
+
+          <div class="thumbnail active"
+            onclick="changeImage('img/38.jpg')">
+            <img
+              src="img/38.jpg"
+              alt="Ön Görünüm">
+          </div>
+
+
+
+          <div class="thumbnail"
+            onclick="changeImage('img/38.jpg')">
+            <img
+              src="img/40.jpg"
+              alt="Doku Detayı">
+          </div>
+
+
+
+
+          <div class="thumbnail"
+            onclick="changeImage('https://images.unsplash.com/photo-1617103996702-96ff29b1c467?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+            <img
+              src="https://images.unsplash.com/photo-1617103996702-96ff29b1c467?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+              alt="Uygulama Örneği">
+          </div>
+          <div class="thumbnail"
+            onclick="changeImage('https://images.unsplash.com/photo-1593696140826-c58b021acf8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+            <img
+              src="https://images.unsplash.com/photo-1593696140826-c58b021acf8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+              alt="Farklı Açı">
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <h1 class="product-title">Carrara Beyaz Mermer Kafel</h1>
+        <div class="product-subtitle">İtalya'dan Özel İthalat</div>
+        <div class="product-price">₺285 <span class="price-unit">/ m²</span></div>
+
+        <div class="selection-options">
+          <div class="option-title">Mermer Tipi:</div>
+          <div class="option-group">
+            <button class="option-btn active">Carrara Beyaz</button>
+            <button class="option-btn">Calacatta Altın</button>
+            <button class="option-btn">Emperador Koyu</button>
+            <button class="option-btn">Travertine Bej</button>
+          </div>
+
+          <div class="option-title">Ölçü:</div>
+          <div class="option-group">
+            <button class="option-btn">30x30 cm</button>
+            <button class="option-btn active">60x60 cm</button>
+            <button class="option-btn">80x80 cm</button>
+            <button class="option-btn">120x60 cm</button>
+          </div>
+
+          <div class="option-title">Yüzey İşlemi:</div>
+          <div class="option-group">
+            <button class="option-btn active">Parlatılmış</button>
+            <button class="option-btn">Honed (Mat)</button>
+            <button class="option-btn">Fırçalanmış</button>
+            <button class="option-btn">Eskitilmiş</button>
+          </div>
+
+          <div class="option-title">Kenar Tipi:</div>
+          <div class="option-group">
+            <button class="option-btn active">Düz</button>
+            <button class="option-btn">Pah Kırılmış</button>
+            <button class="option-btn">Dekoratif</button>
+          </div>
+        </div>
+
+        <div class="quantity-selector">
+          <div class="option-title">Miktar (m²):</div>
+          <button class="quantity-btn" onclick="updateQuantity(-1)">-</button>
+          <input type="number" class="quantity-input" id="quantity" value="1" min="1">
+          <button class="quantity-btn" onclick="updateQuantity(1)">+</button>
+        </div>
+
+<div class="duyme-bloku">
+  <button class="duyme-sebet">
+    <i class="fas fa-shopping-cart"></i>
+    <span>Səbətə Əlavə Et</span>
+  </button>
+  <button class="duyme-hemen">
+    <i class="fas fa-bolt"></i>
+    <span> Satın Al</span>
+  </button>
+</div>
+
+
+        <div class="product-details">
+          <h2 class="details-title">Ürün Detayları</h2>
+          <div class="details-content">
+            <p>İtalya'nın ünlü Carrara bölgesinden özenle seçilmiş premium beyaz mermerlerden üretilen bu kafeller,
+              mekanlarınıza şıklık ve zarafet katacak.</p>
+            <p>Doğal mermerin eşsiz damar desenleri, her bir kafeli özel ve benzersiz kılar. Mutfak tezgahları, banyo
+              yüzeyleri, zemin kaplamaları ve dekoratif duvar uygulamaları için idealdir.</p>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-item">
+              <div class="spec-name">Menşei</div>
+              <div class="spec-value">İtalya, Carrara</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-name">Kalınlık</div>
+              <div class="spec-value">2 cm</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-name">Su Emme Oranı</div>
+              <div class="spec-value">%0.15</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-name">Sertlik</div>
+              <div class="spec-value">4 Mohs</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-name">Uygulama Alanı</div>
+              <div class="spec-value">İç Mekan</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-name">Bakım</div>
+              <div class="spec-value">Özel Mermer Temizleyici</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">Neden RİS Group Mermer?</h2>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-globe-europe"></i>
+          </div>
+          <h3 class="feature-title">Dünyanın En İyileri</h3>
+          <p>İtalya, İspanya, Brezilya ve Türkiye'nin seçkin mermer ocaklarından özel ithalat</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-ruler-combined"></i>
+          </div>
+          <h3 class="feature-title">Özel Ölçü ve Kesim</h3>
+          <p>İhtiyacınıza göre özel ölçülerde kesim ve kenar işleme imkanı</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3 class="feature-title">Ücretsiz Nakliye</h3>
+          <p>Türkiye geneli 500m² ve üzeri alımlarda ücretsiz nakliye</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-hard-hat"></i>
+          </div>
+          <h3 class="feature-title">Profesyonel Uygulama</h3>
+          <p>Uzman ekiplerimizle mermer uygulama hizmeti</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<!-- MƏHSULLAR -->
+<section class="mehsul-bolmesi">
+    <div class="container">
+        <h2 class="bolme-basligi">Populyar Məhsullar</h2>
+        <div class="mehsul-sabiti">
+            <!-- Məhsul 1 -->
+            <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/14.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                    
+                    </div>
+                </div>
+            </a>
+
+
+
+ <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/1_Fn4UW0O.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                  
+                    </div>
+                </div>
+            </a> <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/36.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                   
+                    </div>
+                </div>
+            </a> <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/40.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                  
+                    </div>
+                </div>
+            </a> <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/2_ngcFF8p.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                     
+                    </div>
+                </div>
+            </a> <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/3.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                      
+                    </div>
+                </div>
+            </a> <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/17.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                   
+                    </div>
+                </div>
+            </a> <a href="renvier.html" class="mehsul-karti">
+                <div class="yeni-teq">YENİ</div>
+                <div class="mehsul-sekli">
+                    <img src="img/38.jpg"
+                        alt="Carrara Ağ Mərmər">
+                    <div class="emeliyyatlar">
+                        <div class="emeliyyat-btn" data-action="wishlist">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="melumatlar">
+                    <div class="kateqoriya">Premium Mərmər</div>
+                    <h3 class="mehsul-basliq">Keromoqranit</h3>
+                    <div class="detallar">
+                        <div class="detal-elementi"><strong>Kod:</strong> VHP600003</div>
+                        <div class="detal-elementi"><strong>Ölçü:</strong> 600x600 mm</div>
+                        <div class="detal-elementi"><strong>Ölkə:</strong> Azərbaycan</div>
+                    </div>
+                    <div class="duymeler">
+                        <button class="duyme sebete-elave">SƏBƏTƏ ƏLAVƏ ET</button>
+                      
+                    </div>
+                </div>
+            </a>
+
+
+
+            <!-- Eyni məhsul kartı digərləri ilə davam edir... (hamısında class'lar dəyişdirilib) -->
+        </div>
+    </div>
+</section>
+
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RIS Group</h3>
+                    <p>Yüksək keyfiyyətli mərmər məhsullarının istehsalı və satışı ilə məşğul olan lider şirkət. 15
+                        illik təcrübə.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Sürətli Keçidlər</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ana Səhifə</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Haqqımızda</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xidmətlər</a></li>
+                        <li><a href="elaqe.html"><i class="fas fa-chevron-right"></i> Əlaqə</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Məhsullar</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Premium Mərmər</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Travertin</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mərmər Plitələr</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dekorativ Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xüsusi Sifarişlər</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Əlaqə</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bakı şəhəri, Nərimanov r-nu, M.Ə.Rəsulzadə küç. 84</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+994 55 265 49 67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@risgroup.az</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>B.e - Ş. 09:00 - 19:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 RIS Group. Bütün hüquqlar qorunur BY DIP ACADEMY</p>
+            </div>
+        </div>
+    </footer>
+
+
+  <script>
+    // Change main image function
+    function changeImage(src) {
+      document.getElementById('mainImage').src = src;
+
+      // Update active thumbnail
+      const thumbnails = document.querySelectorAll('.thumbnail');
+      thumbnails.forEach(thumb => {
+        thumb.classList.remove('active');
+        if (thumb.querySelector('img').src.replace('200', '800') === src) {
+          thumb.classList.add('active');
+        }
+      });
+    }
+
+    // Update quantity function
+    function updateQuantity(change) {
+      const quantityInput = document.getElementById('quantity');
+      let quantity = parseInt(quantityInput.value);
+      quantity += change;
+
+      if (quantity < 1) quantity = 1;
+      quantityInput.value = quantity;
+    }
+  // Option button (ölçü, kenar, parlaq) seçimini JS ilə aktiv edir
+  document.querySelectorAll('.option-group').forEach(group => {
+    group.addEventListener('click', function (e) {
+      if (e.target.classList.contains('option-btn')) {
+        const buttons = group.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+  });
+  </script>
+
+
+
+
+
+<script>   // 1. Hamburger menu
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            if (hamburgerMenu && mobileMenu) {
+                hamburgerMenu.addEventListener('click', () => {
+                    hamburgerMenu.classList.toggle('active');
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+</script>
+
+</body>
+
+</html>

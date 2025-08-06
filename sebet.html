@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISGroup - Çatdırılma Şərtləri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f6fa, #e8ebf3);
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        
+
+
+
+
+
+
+        
+
+
+
+
+
+                .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Cart Header */
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0 20px;
+        }
+
+        .cart-title {
+            font-size: 2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-title i {
+            color: var(--primary);
+        }
+
+        .continue-shopping {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Cart Content */
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 992px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cart Items */
+        .cart-items {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .cart-header-row {
+            display: grid;
+            grid-template-columns: 100px 2fr 1fr 1fr 1fr 50px;
+            padding: 15px 20px;
+            background: var(--light-gray);
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            .cart-header-row {
+                display: none;
+            }
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 2fr 1fr 1fr 1fr 50px;
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                grid-template-columns: 100px 1fr;
+                grid-template-areas:
+                    "image details"
+                    "price price"
+                    "quantity total"
+                    "remove remove";
+                gap: 15px;
+            }
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            padding: 0 15px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item-details {
+                grid-area: details;
+            }
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .cart-item-sku {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            .cart-item-price {
+                grid-area: price;
+                text-align: right;
+                font-size: 1.2rem;
+            }
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item-quantity {
+                grid-area: quantity;
+            }
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .cart-item-total {
+                grid-area: total;
+                text-align: right;
+                font-size: 1.2rem;
+            }
+        }
+
+        .cart-item-remove {
+            color: #dc3545;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+        }
+
+        .cart-item-remove:hover {
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .cart-item-remove {
+                grid-area: remove;
+                justify-content: flex-end;
+            }
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+            color: var(--dark);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .promo-code {
+            margin: 25px 0;
+        }
+
+        .promo-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .promo-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .promo-input button {
+            background: var(--dark);
+            color: white;
+            padding: 0 20px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .promo-input button:hover {
+            background: var(--primary);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .secure-payment {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .secure-payment i {
+            color: var(--success);
+        }
+
+        /* Recommendations */
+        .recommendations {
+            margin: 50px 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-dark);
+        }
+
+        .favorite-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .favorite-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+
+        .empty-cart i {
+            font-size: 5rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .empty-cart p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .cart-title {
+                font-size: 1.7rem;
+            }
+        }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        /* MƏHSULLAR */
+        .products-section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .product-img {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .product-action {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .product-action:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-category {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-btn {
+            width: 100%;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .product-btn:hover {
+            background: var(--primary-dark);
+        }
+
+
+    </style>
+</head>
+<body>
+   
+
+
+
+
+
+    <div class="container">
+        <div class="cart-header">
+            <h1 class="cart-title">
+                <i class="fas fa-shopping-cart"></i>
+                Alış-Veriş Səbəti
+            </h1>
+            <a href="index.html" class="continue-shopping">
+                <i class="fas fa-arrow-left"></i>
+                Alış-verişə davam et
+            </a>
+        </div>
+
+        <div class="cart-container">
+            <div class="cart-items">
+                <div class="cart-header-row">
+                    <div>Məhsul</div>
+                    <div>Məlumat</div>
+                    <div>Qiymət</div>
+                    <div>Miqdar</div>
+                    <div>Cəmi</div>
+                    <div></div>
+                </div>
+                
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Carrara Mərmər">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">Carrara Ağ Mərmər</div>
+                        <div class="cart-item-sku">Kod: MRM-001</div>
+                    </div>
+                    <div class="cart-item-price">85.00 AZN/m²</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="text" class="quantity-input" value="15">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <div class="cart-item-total">1,275.00 AZN</div>
+                    <div class="cart-item-remove">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Travertin Kafel">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">Bej Travertin Kafel</div>
+                        <div class="cart-item-sku">Kod: KFL-205</div>
+                    </div>
+                    <div class="cart-item-price">28.50 AZN/m²</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="text" class="quantity-input" value="35">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <div class="cart-item-total">997.50 AZN</div>
+                    <div class="cart-item-remove">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="https://images.unsplash.com/photo-1622372738946-62e02505feb3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Qara Qranit">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">Absolut Qara Qranit</div>
+                        <div class="cart-item-sku">Kod: GRN-042</div>
+                    </div>
+                    <div class="cart-item-price">120.00 AZN/m²</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="text" class="quantity-input" value="8">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <div class="cart-item-total">960.00 AZN</div>
+                    <div class="cart-item-remove">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <h3 class="summary-title">Sifariş Xülasəsi</h3>
+                
+                <div class="summary-row">
+                    <span>Məhsulların cəmi:</span>
+                    <span>3,232.50 AZN</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Çatdırılma:</span>
+                    <span>Pulsuz</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Endirim (10%):</span>
+                    <span>-323.25 AZN</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>Yekun Məbləğ:</span>
+                    <span>2,909.25 AZN</span>
+                </div>
+                
+                <div class="promo-code">
+                    <label for="promo">Promo kod:</label>
+                    <div class="promo-input">
+                        <input type="text" id="promo" placeholder="Promo kodunuzu daxil edin">
+                        <button>Tətbiq et</button>
+                    </div>
+                </div>
+                
+
+               <a href="sifaris.html" class="btn btn-primary checkout-btn">Sifarişi Rəsmiləşdir</a>
+
+                <div class="secure-payment">
+                    <i class="fas fa-lock"></i>
+                    <span>100% Təhlükəsiz Ödəniş</span>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    <script>
+        // Quantity adjustment functionality
+        document.querySelectorAll('.quantity-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('.quantity-input');
+                let value = parseInt(input.value);
+                
+                if (this.classList.contains('plus')) {
+                    value++;
+                } else if (this.classList.contains('minus') && value > 1) {
+                    value--;
+                }
+                
+                input.value = value;
+                updateTotal(this);
+            });
+        });
+        
+        // Input change handler
+        document.querySelectorAll('.quantity-input').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.value < 1) this.value = 1;
+                updateTotal(this);
+            });
+        });
+        
+        // Update total price
+        function updateTotal(element) {
+            const cartItem = element.closest('.cart-item');
+            const price = parseFloat(cartItem.querySelector('.cart-item-price').textContent.replace(' AZN/m²', ''));
+            const quantity = parseInt(cartItem.querySelector('.quantity-input').value);
+            const totalElement = cartItem.querySelector('.cart-item-total');
+            
+            const total = (price * quantity).toFixed(2);
+            totalElement.textContent = total + ' AZN';
+            
+            updateOrderSummary();
+        }
+        
+        // Remove item
+        document.querySelectorAll('.cart-item-remove').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.cart-item').remove();
+                updateOrderSummary();
+            });
+        });
+        
+        // Update order summary
+        function updateOrderSummary() {
+            let subtotal = 0;
+            
+            document.querySelectorAll('.cart-item').forEach(item => {
+                const total = parseFloat(item.querySelector('.cart-item-total').textContent.replace(' AZN', ''));
+                subtotal += total;
+            });
+            
+            const discount = subtotal * 0.1;
+            const total = subtotal - discount;
+            
+            document.querySelector('.summary-row:nth-child(1) span:last-child').textContent = subtotal.toFixed(2) + ' AZN';
+            document.querySelector('.summary-row:nth-child(3) span:last-child').textContent = '-' + discount.toFixed(2) + ' AZN';
+            document.querySelector('.summary-total span:last-child').textContent = total.toFixed(2) + ' AZN';
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateOrderSummary();
+        });
+    </script>
+
+
+
+
+
+
+
+
+        <section class="products-section">
+        <div class="container">
+            <h1 >Ən cox soruşulan Məhsullar</h1>
+            <div class="products-grid">
+                <!-- Məhsul 1 -->
+                <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/1_Fn4UW0O.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Mermer</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                          
+                        </div>
+                    </div>
+                </a>
+
+
+                <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/2_ngcFF8p.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Keromoqranit 5</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                           
+                        </div>
+                    </div>
+                </a> <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/3.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Keromoqranit</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                           
+                        </div>
+                    </div>
+                </a> <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/4.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Keromoqranit</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                          
+                        </div>
+                    </div>
+                </a> <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/5.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Keromoqranit</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                           
+                        </div>
+                    </div>
+                </a> <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/6.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Keromoqranit</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                       
+                        </div>
+                    </div>
+                </a>
+                <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/14.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Keromoqranit</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                          
+                        </div>
+                    </div>
+                </a> <a href="renvier.html" class="product-card">
+                    <div class="product-badge">YENİ</div>
+                    <div class="product-img">
+                        <img src="img/36.jpg"
+                            alt="Carrara Ağ Mərmər">
+                        <div class="product-actions">
+                            <div class="product-action" data-action="wishlist">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Mərmər</div>
+                        <h3 class="product-title">Keromoqranit</h3>
+                        <div class="product-details">
+                            <div class="product-detail-item"><strong>Kod:</strong> VHP600003</div>
+                            <div class="product-detail-item"><strong>Ölçü:</strong> 600x600 mm</div>
+                            <div class="product-detail-item"><strong>Ölkə:</strong> Azərbaycan</div>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="product-btn add-to-cart">SƏBƏTƏ ƏLAVƏ ET</button>
+                          
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger-menu');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Active link in mobile menu
+        const mobileLinks = document.querySelectorAll('.mobile-menu .nav-links a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RİS Group MMC - İşlərimiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* DÜZƏLDİLMİŞ CSS KODU */
+        :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ÜST BAR */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .top-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons a {
+            margin-left: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 38px;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 50px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            padding-right: 40px;
+            width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 25px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .hamburger-menu span {
+            height: 3px;
+            width: 100%;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 98px;
+            left: -300px;
+            width: 280px;
+            height: calc(100vh - 98px);
+            background: white;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu .nav-links {
+            flex-direction: column;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .mobile-menu .nav-links {
+                display: flex !important;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+        }
+
+        /* İşlər hissəsi üçün üslublar */
+        .isler-konteyneri {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .bolum-basligi {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .bolum-basligi h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .bolum-basligi p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Filtrləmə düymələri */
+        .filtr-duymeleri {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filtr-duymesi {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filtr-duymesi.aktiv,
+        .filtr-duymesi:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Qalereya hissəsi */
+        .qalereya-bolmesi {
+            margin-bottom: 60px;
+        }
+
+        .qalereya-qefesi {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .qalereya-elementi {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .qalereya-elementi:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .qalereya-sekli {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .qalereya-overleyi {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            padding: 20px;
+            color: white;
+        }
+
+        .qalereya-basligi {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .qalereya-kateqoriyasi {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Video hissəsi */
+        .video-bolmesi {
+            margin-bottom: 60px;
+        }
+
+        .video-qefesi {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .video-elementi {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .oynatma-duymesi {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .oynatma-duymesi i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-left: 5px;
+        }
+
+        .video-elementi:hover .oynatma-duymesi {
+            background: var(--primary);
+        }
+
+        .video-elementi:hover .oynatma-duymesi i {
+            color: white;
+        }
+
+        .video-melumati {
+            padding: 15px;
+            background: white;
+        }
+
+        .video-basligi {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .video-aciqlamasi {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1100;
+            overflow-y: auto;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.aktiv {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-iceriyi {
+            background: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal.aktiv .modal-iceriyi {
+            transform: translateY(0);
+        }
+
+        .modal-bagla {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-bagla:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal-ust-hissesi {
+            position: relative;
+            height: 400px;
+        }
+
+        .modal-ust-hissesi img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-icerik-hissesi {
+            padding: 30px;
+        }
+
+        .modal-basligi {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .modal-alt-basligi {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .modal-aciqlamasi {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .layihe-detaylari {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detay-elementi h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .detay-elementi p {
+            color: var(--gray);
+        }
+
+        .layihe-sekilleri {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .layihe-sekilleri img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .layihe-sekilleri img:hover {
+            transform: scale(1.05);
+        }
+
+        .musteri-reyi {
+            background: #f5f6fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .musteri-reyi h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .rey-metni {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .musteri-melumati {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .musteri-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .musteri-adi {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .musteri-vezifesi {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .modal-hereketler {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: #f5f6fa;
+        }
+
+        /* Video Modal */
+        .video-modal-iceriyi {
+            max-width: 800px;
+            margin: 50px auto;
+            position: relative;
+        }
+
+        .video-sarmalayici {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-sarmalayici iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            .qalereya-qefesi,
+            .video-qefesi {
+                grid-template-columns: 1fr;
+            }
+
+            .bolum-basligi h1 {
+                font-size: 2rem;
+            }
+
+            .qalereya-elementi,
+            .video-thumbnail {
+                height: 200px;
+            }
+
+            .modal-ust-hissesi {
+                height: 250px;
+            }
+
+            .layihe-sekilleri {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-iceriyi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-sutun h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-sutun h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-linkleri {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-linkleri a {
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-linkleri a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-linkleri a i {
+            width: 20px;
+        }
+
+        .footer-elaqe {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .elaqe-elementi {
+            display: flex;
+            gap: 15px;
+        }
+
+        .elaqe-elementi i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .footer-sosial {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-sosial a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-sosial a:hover {
+            background: var(--primary);
+        }
+
+        .footer-alt {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: flex;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            .categories-sidebar,
+            .slider-container,
+            .ads-sidebar {
+                width: 100%;
+            }
+
+            .category-header {
+                cursor: pointer;
+            }
+
+            .category-toggle {
+                display: block;
+            }
+
+            .slider-additional {
+                display: block;
+            }
+
+            .logo {
+                margin-left: 54px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                display: none;
+            }
+
+            .nav-icons {
+                gap: 15px;
+                margin-right: 17px;
+            }
+
+            .slider-container {
+                height: 300px;
+            }
+
+            .product-card {
+                max-width: 100%;
+            }
+
+            .footer-iceriyi {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+       
+
+            .social-icons {
+                margin: 0 auto;
+            }
+
+            .nav-icons .btn-primary {
+                display: none;
+            }
+
+            .slider-container {
+                height: 250px;
+            }
+
+            .status-circle {
+                width: 50px;
+                height: 50px;
+            }
+
+            .status-circle img {
+                width: 20px;
+                height: 20px;
+            }
+
+            .status-text {
+                font-size: 0.65rem;
+            }
+        }
+
+        /* AUTH MODAL DÜZƏLİŞLƏRİ */
+        .giris-sekmeleri {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .giris-sekmesi {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .giris-sekmesi.aktiv {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .giris-formu {
+            display: none;
+        }
+
+        .giris-formu.aktiv {
+            display: block;
+        }
+
+        .form-qrupu {
+            margin-bottom: 15px;
+        }
+
+        .form-qrupu label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-qrupu input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .form-qrupu input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 90, 205, 0.2);
+        }
+
+        .sosial-giris {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .sosial-duyme {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            transition: var(--transition);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .sosial-duyme:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .sosial-duyme i {
+            font-size: 1.2rem;
+        }
+
+        .bolucu {
+            text-align: center;
+            position: relative;
+            margin: 20px 0;
+            color: var(--gray);
+        }
+
+        .bolucu::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #eee;
+            z-index: 1;
+        }
+
+        .bolucu span {
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 0 10px;
+        }
+
+        /* SEBET VE İSTEK LİSTESİ MODAL DÜZƏLİŞLƏRİ */
+        .sebet-elementleri, 
+        .istek-listesi-elementleri {
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sebet-elementi {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .sebet-elementi:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .sebet-elementi:last-child {
+            border-bottom: none;
+        }
+
+        .sebet-elementi-sekil {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+        }
+
+        .sebet-elementi-sekil img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .sebet-elementi-detaylar {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sebet-elementi-basliq {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sebet-elementi-qiymet {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .sebet-elementi-hereketler {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .miqdar-kontrol {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .miqdar-duymesi {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .miqdar-duymesi:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .miqdar-input {
+            width: 40px;
+            height: 30px;
+            border: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .sil-duymesi {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #dc3545;
+        }
+
+        .sil-duymesi:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .sebet-cemi {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-top: 1px solid #eee;
+            margin-top: 10px;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--gray);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            min-height: 200px;
+        }
+
+        .empty i {
+            font-size: 3rem;
+            color: #ddd;
+        }
+
+        .sebet-modal .modal-hereketler,
+        .istek-listesi-modal .modal-hereketler {
+            padding: 0 20px 20px;
+        }
+
+        /* RESPONSİV DÜZƏLİŞLƏR */
+        @media (max-width: 768px) {
+            .modal-hereketler {
+                flex-direction: column;
+            }
+            
+            .btn {
+                min-width: 100%;
+            }
+            
+            .sebet-elementi {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .sebet-elementi-hereketler {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ÜST BAR -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-links">
+                <a href="catdirilma.html">Çatdırılma</a>
+                <a href="geri .html">Geri qaytarılma</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <a href="#" class="logo">RISGroup</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Ana səhifə</a></li>
+                <li><a href="#">Məhsullar</a></li>
+                <li><a href="isler.html">Görülən işlər</a></li>
+                <li><a href="about.html">Haqqımızda</a></li>
+                <li><a href="elaqe.html">Əlaqə</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Məhsul axtar...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <a href="#" id="istek-listesi-btn">
+                    <i class="far fa-heart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="#" id="sebet-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+
+                <button class="btn btn-primary" id="giris-btn">Giriş / Qeydiyyat</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="nav-links">
+            <li><a href="index.html">Ana səhifə</a></li>
+            <li><a href="#">Məhsullar</a></li>
+            <li><a href="isler.html">Görülən işlər</a></li>
+            <li><a href="about.html">Haqqımızda</a></li>
+            <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div class="modal" id="giris-modal">
+        <div class="modal-iceriyi">
+            <div class="modal-ust-hissesi">
+                <h3 class="modal-basligi">Giriş / Qeydiyyat</h3>
+                <div class="modal-bagla">&times;</div>
+            </div>
+            <div class="modal-icerik-hissesi">
+                <div class="giris-sekmeleri">
+                    <div class="giris-sekmesi aktiv" data-sekme="giris">Giriş</div>
+                    <div class="giris-sekmesi" data-sekme="qeydiyyat">Qeydiyyat</div>
+                </div>
+
+                <div class="giris-formu aktiv" id="giris-formu">
+                    <div class="form-qrupu">
+                        <label for="giris-email">Email və ya Telefon</label>
+                        <input type="text" id="giris-email" placeholder="Email və ya telefon nömrəniz">
+                    </div>
+                    <div class="form-qrupu">
+                        <label for="giris-sifre">Şifrə</label>
+                        <input type="password" id="giris-sifre" placeholder="Şifrənizi daxil edin">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">Daxil ol</button>
+
+                    <div class="bolucu">
+                        <span>və ya</span>
+                    </div>
+
+                    <div class="sosial-giris">
+                        <button class="sosial-duyme">
+                            <i class="fab fa-google"></i>
+                            Google ilə daxil ol
+                        </button>
+                        <button class="sosial-duyme">
+                            <i class="fab fa-facebook"></i>
+                            Facebook ilə daxil ol
+                        </button>
+                    </div>
+                </div>
+
+                <div class="giris-formu" id="qeydiyyat-formu">
+                    <div class="form-qrupu">
+                        <label for="qeydiyyat-ad">Ad Soyad</label>
+                        <input type="text" id="qeydiyyat-ad" placeholder="Ad və soyadınız">
+                    </div>
+                    <div class="form-qrupu">
+                        <label for="qeydiyyat-email">Email</label>
+                        <input type="email" id="qeydiyyat-email" placeholder="Email ünvanınız">
+                    </div>
+                    <div class="form-qrupu">
+                        <label for="qeydiyyat-telefon">Telefon</label>
+                        <input type="tel" id="qeydiyyat-telefon" placeholder="Telefon nömrəniz">
+                    </div>
+                    <div class="form-qrupu">
+                        <label for="qeydiyyat-sifre">Şifrə</label>
+                        <input type="password" id="qeydiyyat-sifre" placeholder="Şifrə yaradın">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">Qeydiyyatdan keç</button>
+
+                    <div class="bolucu">
+                        <span>və ya</span>
+                    </div>
+
+                    <div class="sosial-giris">
+                        <button class="sosial-duyme">
+                            <i class="fab fa-google"></i>
+                            Google ilə qeydiyyat
+                        </button>
+                        <button class="sosial-duyme">
+                            <i class="fab fa-facebook"></i>
+                            Facebook ilə qeydiyyat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART MODAL -->
+    <div class="modal" id="sebet-modal">
+        <div class="modal-iceriyi">
+            <div class="modal-ust-hissesi">
+                <h3 class="modal-basligi">Səbətim</h3>
+                <div class="modal-bagla">&times;</div>
+            </div>
+            <div class="modal-icerik-hissesi">
+                <div class="sebet-elementleri">
+                    <p class="empty">Səbətiniz boşdur</p>
+                </div>
+                <div class="sebet-cemi">
+                    <span>Cəmi:</span>
+                    <span>0.00 AZN</span>
+                </div>
+            </div>
+            <div class="modal-hereketler">
+                <button class="btn" style="background: #e9ecef;">Bağla</button>
+                <button class="btn btn-primary">Sifarişi rəsmiləşdir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WISHLIST MODAL -->
+    <div class="modal" id="istek-listesi-modal">
+        <div class="modal-iceriyi">
+            <div class="modal-ust-hissesi">
+                <h3 class="modal-basligi">Favorilərim</h3>
+                <div class="modal-bagla">&times;</div>
+            </div>
+            <div class="modal-icerik-hissesi">
+                <div class="istek-listesi-elementleri">
+                    <p class="empty">Favori siyahınız boşdur</p>
+                </div>
+            </div>
+            <div class="modal-hereketler">
+                <button class="btn btn-primary">Bağla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- İşlər hissəsi -->
+    <div class="isler-konteyneri">
+        <div class="bolum-basligi">
+            <h1>Mərmər İşlərimiz</h1>
+            <p>RİS Group MMC olaraq həyata keçirdiyimiz ən yaxşı mərmər işlərimiz və layihələrimiz</p>
+        </div>
+
+        <!-- Filtrləmə düymələri -->
+        <div class="filtr-duymeleri">
+            <button class="filtr-duymesi aktiv" data-filtr="hamisi">Hamısı</button>
+            <button class="filtr-duymesi" data-filtr="daxili">Daxili İnteryer</button>
+            <button class="filtr-duymesi" data-filtr="xarici">Xarici İnteryer</button>
+            <button class="filtr-duymesi" data-filtr="zemin">Mərmər Zəmir</button>
+            <button class="filtr-duymesi" data-filtr="pillakan">Mərmər Pilləkən</button>
+            <button class="filtr-duymesi" data-filtr="hamam">Mərmər Hamam</button>
+        </div>
+
+        <!-- Qalereya hissəsi -->
+        <div class="qalereya-bolmesi">
+            <h2 class="bolum-basligi" style="text-align: center; margin-bottom: 30px; color: var(--dark);">Qalereya</h2>
+            <div class="qalereya-qefesi" id="qalereyaQefesi">
+                <!-- Qalereya elementləri dinamik olaraq əlavə ediləcək -->
+            </div>
+        </div>
+
+        <!-- Video hissəsi -->
+        <div class="video-bolmesi">
+            <h2 class="bolum-basligi" style="text-align: center; margin-bottom: 30px; color: var(--dark);">Video Qalereya</h2>
+            <div class="video-qefesi" id="videoQefesi">
+                <!-- Video elementləri dinamik olaraq əlavə ediləcək -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Layihə Modalı -->
+    <div class="modal" id="layihe-modal">
+        <div class="modal-iceriyi">
+            <span class="modal-bagla" id="modalBagla">&times;</span>
+            <div class="modal-ust-hissesi">
+                <img id="modalEsasSekil" src="" alt="Layihə Şəkli">
+            </div>
+            <div class="modal-icerik-hissesi">
+                <h2 class="modal-basligi" id="modalBasligi">Layihə Başlığı</h2>
+                <p class="modal-alt-basligi" id="modalAltBasligi">Layihə Alt Başlığı</p>
+
+                <div class="layihe-detaylari">
+                    <div class="detay-elementi">
+                        <h4>Kateqoriya</h4>
+                        <p id="modalKateqoriya">Daxili İnteryer</p>
+                    </div>
+                    <div class="detay-elementi">
+                        <h4>Yer</h4>
+                        <p id="modalYer">Bakı, Azərbaycan</p>
+                    </div>
+                    <div class="detay-elementi">
+                        <h4>Mərtəbə</h4>
+                        <p id="modalSahe">150 m²</p>
+                    </div>
+                    <div class="detay-elementi">
+                        <h4>Mərmər Növü</h4>
+                        <p id="modalMaterial">Carrara Ağ Mərmər</p>
+                    </div>
+                </div>
+
+                <p class="modal-aciqlamasi" id="modalAciqlama">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+                    aliquip ex ea commodo consequat.
+                </p>
+
+                <h3>Layihə Şəkilləri</h3>
+                <div class="layihe-sekilleri" id="layiheSekilleri">
+                    <!-- Layihə şəkilləri buraya əlavə ediləcək -->
+                </div>
+
+                <div class="musteri-reyi">
+                    <h3>Müştəri Rəyi</h3>
+                    <p class="rey-metni" id="musteriReyi">
+                        "RİS Group komandası ilə işləmək çox xoş təcrübə oldu. Mərmər işləri çox keyfiyyətli və
+                        peşəkarcasına həyata keçirilib. Təşəkkür edirik!"
+                    </p>
+                    <div class="musteri-melumati">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Müştəri" class="musteri-avatar">
+                        <div>
+                            <p class="musteri-adi" id="musteriAdi">Rəşad Əliyev</p>
+                            <p class="musteri-vezifesi" id="musteriVezifesi">Villa Sahibi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-hereketler">
+                    <button class="btn btn-outline" id="evvelkiLayihe">Əvvəlki Layihə</button>
+                    <button class="btn btn-primary" id="elaqeBtn">Bizimlə Əlaqə</button>
+                    <button class="btn btn-outline" id="sonrakiLayihe">Növbəti Layihə</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modalı -->
+    <div class="modal" id="video-modal">
+        <div class="video-modal-iceriyi">
+            <span class="modal-bagla" id="videoModalBagla">&times;</span>
+            <div class="video-sarmalayici">
+                <iframe id="videoFreym" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-iceriyi">
+                <div class="footer-sutun">
+                    <h3>RIS Group</h3>
+                    <p>Yüksək keyfiyyətli mərmər məhsullarının istehsalı və satışı ilə məşğul olan lider şirkət. 15
+                        illik təcrübə.</p>
+                    <div class="footer-sosial">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-sutun">
+                    <h3>Sürətli Keçidlər</h3>
+                    <ul class="footer-linkleri">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Ana Səhifə</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> Haqqımızda</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xidmətlər</a></li>
+                        <li><a href="elaqe.html"><i class="fas fa-chevron-right"></i> Əlaqə</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-sutun">
+                    <h3>Məhsullar</h3>
+                    <ul class="footer-linkleri">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Premium Mərmər</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Travertin</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mərmər Plitələr</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dekorativ Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xüsusi Sifarişlər</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-sutun">
+                    <h3>Əlaqə</h3>
+                    <div class="footer-elaqe">
+                        <div class="elaqe-elementi">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bakı şəhəri, Nərimanov r-nu, M.Ə.Rəsulzadə küç. 84</span>
+                        </div>
+                        <div class="elaqe-elementi">
+                            <i class="fas fa-phone"></i>
+                            <span>+994 55 265 49 67</span>
+                        </div>
+                        <div class="elaqe-elementi">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@risgroup.az</span>
+                        </div>
+                        <div class="elaqe-elementi">
+                            <i class="fas fa-clock"></i>
+                            <span>B.e - Ş. 09:00 - 19:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-alt">
+                <p>&copy; 2025 RIS Group. Bütün hüquqlar qorunur BY DIP ACADEMY</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Layihə Məlumatları
+        const layiheler = [
+            {
+                id: 1,
+                basliq: "Elit Rezidens",
+                altBasliq: "Bakı şəhərində lüks mərmər interyer",
+                kateqoriya: "daxili",
+                yer: "Bakı, Azərbaycan",
+                sahe: "180 m²",
+                material: "Carrara Ağ Mərmər",
+                aciqlama: "Bu layihədə rezidensin bütün əsas otaqlarında yüksək keyfiyyətli Carrara mərmərindən istifadə edilib. Xüsusi dizayn edilmiş mərmər divar örtükləri, döşəmələr və mətbəx üstü işləri həyata keçirilib.",
+                esasSekil: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                sekiller: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                rey: "RİS Group komandası ilə işləmək çox xoş təcrübə oldu. Mərmər işləri çox keyfiyyətli və peşəkarcasına həyata keçirilib. Təşəkkür edirik!",
+                musteriAdi: "Rəşad Əliyev",
+                musteriVezifesi: "Rezidens Sahibi",
+                musteriAvatar: "https://randomuser.me/api/portraits/men/32.jpg"
+            },
+            {
+                id: 2,
+                basliq: "Lüks Villa",
+                altBasliq: "Xarici mərmər işləri və pilləkən",
+                kateqoriya: "xarici",
+                yer: "Mərdəkan, Azərbaycan",
+                sahe: "320 m²",
+                material: "Travertin",
+                aciqlama: "Villanın xarici interyerində təbii travertin mərmərindən geniş istifadə edilib. Əsas giriş, həyət döşəməsi və pilləkənlər mərmərlə işlənib. Xüsusi olaraq hazırlanmış mərmər detallar villaya unikal görünüş verir.",
+                esasSekil: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                sekiller: [
+                    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600210492493-0946911123ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                rey: "Villamızın mərmər işləri üçün RİS Group-u seçdik və heç vaxt peşman olmadıq. İşlərin keyfiyyəti və peşəkarlıq bizə çox təsir etdi. Mütləq tövsiyə edirəm!",
+                musteriAdi: "Leyla Hüseynova",
+                musteriVezifesi: "Villa Sahibi",
+                musteriAvatar: "https://randomuser.me/api/portraits/women/44.jpg"
+            },
+            {
+                id: 3,
+                basliq: "Spa Kompleksi",
+                altBasliq: "Mərmər hamam və sauna",
+                kateqoriya: "hamam",
+                yer: "Quba, Azərbaycan",
+                sahe: "450 m²",
+                material: "Mərmər və Travertin",
+                aciqlama: "Spa kompleksində əsasən təbii mərmər və travertindən istifadə edilib. Hamam, sauna və ümumi istirahət zonalarında müxtəlif növ mərmərlər uyğun şəkildə birləşdirilib. Xüsusi olaraq dizayn edilmiş mərmər detallar kompleksə lüks görünüş verir.",
+                esasSekil: "https://images.unsplash.com/photo-1600566752229-2506e8a7b7df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                sekiller: [
+                    "https://images.unsplash.com/photo-1600566752229-2506e8a7b7df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                rey: "Spa kompleksimiz üçün mərmər işlərini RİS Group etdi. İşlərin keyfiyyəti və dizaynı bizim gözləntilərimizi üstələdi. Müştərilərimiz mərmər hamamdan çox məmnun qalırlar.",
+                musteriAdi: "Vüqar Məmmədov",
+                musteriVezifesi: "Spa Meneceri",
+                musteriAvatar: "https://randomuser.me/api/portraits/men/75.jpg"
+            },
+            {
+                id: 4,
+                basliq: "İş Mərkəzi",
+                altBasliq: "Ofis binasının mərmər fasadı",
+                kateqoriya: "xarici",
+                yer: "Bakı, Azərbaycan",
+                sahe: "1200 m²",
+                material: "Qranit",
+                aciqlama: "Müasir ofis binasının fasadında yüksək keyfiyyətli qranit mərmər istifadə edilib. Xüsusi kəsilmə və emal üsulları ilə hazırlanmış mərmər panellər binaya möhtəşəm görünüş verir. Həmçinin binanın girişində mərmər döşəmə və sütunlar işlənib.",
+                esasSekil: "https://images.unsplash.com/photo-1600210492493-0946911123ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                sekiller: [
+                    "https://images.unsplash.com/photo-1600210492493-0946911123ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                rey: "Biznes mərkəzimizin fasad işləri üçün RİS Group-u seçdik və bu qərarımızdan çox məmnun qaldıq. İşlər vaxtında və yüksək keyfiyyətlə tamamlandı. Peşəkarlığa görə təşəkkür edirik!",
+                musteriAdi: "Tural Əhmədov",
+                musteriVezifesi: "İnvestor",
+                musteriAvatar: "https://randomuser.me/api/portraits/men/68.jpg"
+            },
+            {
+                id: 5,
+                basliq: "Modern Mətbəx",
+                altBasliq: "Mərmər mətbəx üstü və divar örtükləri",
+                kateqoriya: "daxili",
+                yer: "Bakı, Azərbaycan",
+                sahe: "25 m²",
+                material: "Keramoqranit",
+                aciqlama: "Müasir mətbəx üçün yüksək keyfiyyətli keramoqranit mərmər işləri həyata keçirilib. Xüsusi olaraq dizayn edilmiş mərmər mətbəx üstü və divar örtükləri mətbəxə unikal görünüş verir. Mərmərin istifadə rahatlığı və uzunömürlülüyü mətbəx sahibləri üçün ideal seçimdir.",
+                esasSekil: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                sekiller: [
+                    "https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                rey: "Mətbəximiz üçün mərmər işləri edən RİS Group komandasına çox təşəkkür edirəm. İşlərin keyfiyyəti və dizaynı gözləntilərimizi üstələdi. Hər gün istifadə edərkən mərmərin rahatlığını və gözəlliyini hiss edirik.",
+                musteriAdi: "Aygün Qəhrəmanova",
+                musteriVezifesi: "Mətbəx Sahibi",
+                musteriAvatar: "https://randomuser.me/api/portraits/women/63.jpg"
+            },
+            {
+                id: 6,
+                basliq: "Təntənəli Zal",
+                altBasliq: "Mərmər döşəmə və divar örtükləri",
+                kateqoriya: "daxili",
+                yer: "Sumqayıt, Azərbaycan",
+                sahe: "350 m²",
+                material: "Emperador Qəhvəyi Mərmər",
+                aciqlama: "Təntənəli zaldakı bütün döşəmə və divar örtükləri yüksək keyfiyyətli Emperador qəhvəyi mərmərindən hazırlanıb. Xüsusi olaraq dizayn edilmiş mərmər detallar və dekorativ elementlər zalın lüks görünüşünü tamamlayır. Mərmərin təbii nümunələri və rəng tonları zalın istifadəçilərinə xüsusi atmosfer yaradır.",
+                esasSekil: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                sekiller: [
+                    "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                rey: "Təntənəli zalımızın mərmər işləri üçün RİS Group-u seçdik və bu qərarımızdan çox məmnun qaldıq. İşlərin keyfiyyəti və peşəkarlıq bizə çox təsir etdi. Qonaqlarımız mərmərin gözəlliyindən və keyfiyyətindən həmişə bəhs edirlər.",
+                musteriAdi: "Elşən Həsənov",
+                musteriVezifesi: "Zal Sahibi",
+                musteriAvatar: "https://randomuser.me/api/portraits/men/82.jpg"
+            }
+        ];
+
+        // Video Məlumatları
+        const videolar = [
+            {
+                id: 1,
+                basliq: "Elit Rezidens - Mərmər İşləri",
+                aciqlama: "Bakıda yerləşən lüks rezidensdə həyata keçirdiyimiz mərmər işləri",
+                thumbnail: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            },
+            {
+                id: 2,
+                basliq: "Mərmər Pilləkən Quraşdırılması",
+                aciqlama: "Villada mərmər pilləkənin quraşdırılma prosesi",
+                thumbnail: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            },
+            {
+                id: 3,
+                basliq: "Mərmər Hamamın Hazırlanması",
+                aciqlama: "Spa kompleksində mərmər hamamın hazırlanma prosesi",
+                thumbnail: "https://images.unsplash.com/photo-1600566752229-2506e8a7b7df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            }
+        ];
+
+        // DOM Elementləri
+        const qalereyaQefesi = document.getElementById('qalereyaQefesi');
+        const videoQefesi = document.getElementById('videoQefesi');
+        const filtrDuymeleri = document.querySelectorAll('.filtr-duymesi');
+        const layiheModal = document.getElementById('layihe-modal');
+        const videoModal = document.getElementById('video-modal');
+        const modalBagla = document.getElementById('modalBagla');
+        const videoModalBagla = document.getElementById('videoModalBagla');
+        const modalEsasSekil = document.getElementById('modalEsasSekil');
+        const modalBasligi = document.getElementById('modalBasligi');
+        const modalAltBasligi = document.getElementById('modalAltBasligi');
+        const modalKateqoriya = document.getElementById('modalKateqoriya');
+        const modalYer = document.getElementById('modalYer');
+        const modalSahe = document.getElementById('modalSahe');
+        const modalMaterial = document.getElementById('modalMaterial');
+        const modalAciqlama = document.getElementById('modalAciqlama');
+        const layiheSekilleri = document.getElementById('layiheSekilleri');
+        const musteriReyi = document.getElementById('musteriReyi');
+        const musteriAdi = document.getElementById('musteriAdi');
+        const musteriVezifesi = document.getElementById('musteriVezifesi');
+        const evvelkiLayiheBtn = document.getElementById('evvelkiLayihe');
+        const sonrakiLayiheBtn = document.getElementById('sonrakiLayihe');
+        const elaqeBtn = document.getElementById('elaqeBtn');
+        const videoFreym = document.getElementById('videoFreym');
+
+        // Cari layihə indeksi modal naviqasiyası üçün
+        let cariLayiheIndeksi = 0;
+
+        // Səhifəni işə sal
+        function ilklendir() {
+            layiheleriGoster('hamisi');
+            videolariGoster();
+            hadiseDinleyicileriniQur();
+        }
+
+        // Filtrə əsasən layihələri göstər
+        function layiheleriGoster(filtr) {
+            qalereyaQefesi.innerHTML = '';
+
+            const filtrelenmisLayiheler = filtr === 'hamisi'
+                ? layiheler
+                : layiheler.filter(layihe => layihe.kateqoriya === filtr);
+
+            filtrelenmisLayiheler.forEach(layihe => {
+                const layiheElementi = document.createElement('div');
+                layiheElementi.className = 'qalereya-elementi';
+                layiheElementi.dataset.id = layihe.id;
+
+                layiheElementi.innerHTML = `
+                    <img src="${layihe.esasSekil}" alt="${layihe.basliq}" class="qalereya-sekli">
+                    <div class="qalereya-overleyi">
+                        <h3 class="qalereya-basligi">${layihe.basliq}</h3>
+                        <p class="qalereya-kateqoriyasi">${kateqoriyaAdiAl(layihe.kateqoriya)}</p>
+                    </div>
+                `;
+
+                qalereyaQefesi.appendChild(layiheElementi);
+            });
+        }
+
+        // Görüntü üçün kateqoriya adını al
+        function kateqoriyaAdiAl(kateqoriya) {
+            const adlar = {
+                'daxili': 'Daxili İnteryer',
+                'xarici': 'Xarici İnteryer',
+                'zemin': 'Mərmər Zəmir',
+                'pillakan': 'Mərmər Pilləkən',
+                'hamam': 'Mərmər Hamam'
+            };
+            return adlar[kateqoriya] || kateqoriya;
+        }
+
+        // Videoları göstər
+        function videolariGoster() {
+            videoQefesi.innerHTML = '';
+
+            videolar.forEach(video => {
+                const videoElementi = document.createElement('div');
+                videoElementi.className = 'video-elementi';
+                videoElementi.dataset.id = video.id;
+
+                videoElementi.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.basliq}">
+                        <div class="oynatma-duymesi">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-melumati">
+                        <h3 class="video-basligi">${video.basliq}</h3>
+                        <p class="video-aciqlamasi">${video.aciqlama}</p>
+                    </div>
+                `;
+
+                videoQefesi.appendChild(videoElementi);
+            });
+        }
+
+        // Hadisə dinləyicilərini qur
+        function hadiseDinleyicileriniQur() {
+            // Filtrləmə düymələri
+            filtrDuymeleri.forEach(duyme => {
+                duyme.addEventListener('click', () => {
+                    filtrDuymeleri.forEach(btn => btn.classList.remove('aktiv'));
+                    duyme.classList.add('aktiv');
+                    layiheleriGoster(duyme.dataset.filtr);
+                });
+            });
+
+            // Qalereya elementlərinə klik
+            qalereyaQefesi.addEventListener('click', (e) => {
+                const qalereyaElementi = e.target.closest('.qalereya-elementi');
+                if (qalereyaElementi) {
+                    const layiheId = parseInt(qalereyaElementi.dataset.id);
+                    layiheModaliniAc(layiheId);
+                }
+            });
+
+            // Video elementlərinə klik
+            videoQefesi.addEventListener('click', (e) => {
+                const videoElementi = e.target.closest('.video-elementi');
+                if (videoElementi) {
+                    const videoId = parseInt(videoElementi.dataset.id);
+                    videoModaliniAc(videoId);
+                }
+            });
+
+            // Modal bağla
+            modalBagla.addEventListener('click', () => {
+                layiheModal.classList.remove('aktiv');
+            });
+
+            videoModalBagla.addEventListener('click', () => {
+                videoModal.classList.remove('aktiv');
+                videoFreym.src = '';
+            });
+
+            // Modal naviqasiyası
+            evvelkiLayiheBtn.addEventListener('click', evvelkiLayiheniGoster);
+            sonrakiLayiheBtn.addEventListener('click', sonrakiLayiheniGoster);
+
+            // Əlaqə düyməsi
+            elaqeBtn.addEventListener('click', () => {
+                window.location.href = 'elaqe.html';
+            });
+
+            // Modal xaricində kliklə bağla
+            window.addEventListener('click', (e) => {
+                if (e.target === layiheModal) {
+                    layiheModal.classList.remove('aktiv');
+                }
+                if (e.target === videoModal) {
+                    videoModal.classList.remove('aktiv');
+                    videoFreym.src = '';
+                }
+            });
+        }
+
+        // Layihə modalını aç
+        function layiheModaliniAc(layiheId) {
+            const layihe = layiheler.find(l => l.id === layiheId);
+            if (!layihe) return;
+
+            cariLayiheIndeksi = layiheler.findIndex(l => l.id === layiheId);
+
+            // Modal məzmununu yenilə
+            modalEsasSekil.src = layihe.esasSekil;
+            modalBasligi.textContent = layihe.basliq;
+            modalAltBasligi.textContent = layihe.altBasliq;
+            modalKateqoriya.textContent = kateqoriyaAdiAl(layihe.kateqoriya);
+            modalYer.textContent = layihe.yer;
+            modalSahe.textContent = layihe.sahe;
+            modalMaterial.textContent = layihe.material;
+            modalAciqlama.textContent = layihe.aciqlama;
+            musteriReyi.textContent = layihe.rey;
+            musteriAdi.textContent = layihe.musteriAdi;
+            musteriVezifesi.textContent = layihe.musteriVezifesi;
+
+            // Layihə şəkillərini yenilə
+            layiheSekilleri.innerHTML = '';
+            layihe.sekiller.forEach(sekli => {
+                const sekilElementi = document.createElement('img');
+                sekilElementi.src = sekli;
+                sekilElementi.alt = layihe.basliq;
+                sekilElementi.style.width = '100%';
+                sekilElementi.style.height = '150px';
+                sekilElementi.style.objectFit = 'cover';
+                sekilElementi.style.borderRadius = '8px';
+                sekilElementi.style.cursor = 'pointer';
+                layiheSekilleri.appendChild(sekilElementi);
+            });
+
+            // Modalı göstər
+            layiheModal.classList.add('aktiv');
+        }
+
+        // Video modalını aç
+        function videoModaliniAc(videoId) {
+            const video = videolar.find(v => v.id === videoId);
+            if (!video) return;
+
+            videoFreym.src = video.videoUrl;
+            videoModal.classList.add('aktiv');
+        }
+
+        // Əvvəlki layihəni göstər
+        function evvelkiLayiheniGoster() {
+            if (cariLayiheIndeksi > 0) {
+                cariLayiheIndeksi--;
+            } else {
+                cariLayiheIndeksi = layiheler.length - 1;
+            }
+            layiheModaliniAc(layiheler[cariLayiheIndeksi].id);
+        }
+
+        // Sonrakı layihəni göstər
+        function sonrakiLayiheniGoster() {
+            if (cariLayiheIndeksi < layiheler.length - 1) {
+                cariLayiheIndeksi++;
+            } else {
+                cariLayiheIndeksi = 0;
+            }
+            layiheModaliniAc(layiheler[cariLayiheIndeksi].id);
+        }
+
+        // Səhifəni işə sal
+        ilklendir();
+    </script>
+
+  
+</body>
+
+</html>

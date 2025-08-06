@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISGroup - Məhsullar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ÜST BAR */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .top-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons a {
+            margin-left: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 38px;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 50px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            padding-right: 40px;
+            width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 25px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .hamburger-menu span {
+            height: 3px;
+            width: 100%;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 98px;
+            left: -300px;
+            width: 280px;
+            height: calc(100vh - 98px);
+            background: white;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu .nav-links {
+            flex-direction: column;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .mobile-menu .nav-links {
+                display: flex !important;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+        }
+
+
+
+
+
+
+
+
+
+        
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-links a i {
+            width: 20px;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: flex;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            .categories-sidebar,
+            .slider-container,
+            .ads-sidebar {
+                width: 100%;
+            }
+
+            .category-header {
+                cursor: pointer;
+            }
+
+            .category-toggle {
+                display: block;
+            }
+
+            .slider-additional {
+                display: block;
+            }
+
+            .logo {
+                margin-left: 54px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                display: none;
+            }
+
+            .nav-icons {
+                gap: 15px;
+                margin-right: 17px;
+            }
+
+            .slider-container {
+                height: 300px;
+            }
+
+            .product-card {
+                max-width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .social-icons {
+                margin: 0 auto;
+            }
+
+            .nav-icons .btn-primary {
+                display: none;
+            }
+
+            .slider-container {
+                height: 250px;
+            }
+
+            .status-circle {
+                width: 50px;
+                height: 50px;
+            }
+
+            .status-circle img {
+                width: 20px;
+                height: 20px;
+            }
+
+            .status-text {
+                font-size: 0.65rem;
+            }
+        }
+
+
+
+
+
+
+        .partners-section {
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--primary), #fbfcff);
+        }
+
+        .partners-marquee {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .partners-track {
+            display: flex;
+            align-items: center;
+            animation: slide 35s linear infinite;
+            /* Daha yumşaq, eleqant sürət */
+            gap: 3rem;
+        }
+
+        .partners-track:hover {
+            animation-play-state: paused;
+        }
+
+        .partner-logo {
+            flex: 0 0 auto;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            /* Yumru şəkil */
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .partner-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #6a5acd;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+
+
+
+
+
+
+
+
+
+
+        :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #28a745;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f6fa, #e8ebf3);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        .products-header {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 80px 0 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .products-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .products-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Layout */
+        .products-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 992px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Filters Sidebar */
+        .filters-sidebar {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .filter-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .filter-title i {
+            color: var(--primary);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .filter-option label:hover {
+            color: var(--primary);
+        }
+
+        .filter-reset {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f5f7ff;
+            transition: var(--transition);
+        }
+
+        .filter-reset:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            opacity: 1;
+            transform: scale(1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card.hidden {
+            display: none;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 220px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+            min-height: 48px;
+        }
+
+        .product-specs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .spec {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .spec i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .spec span {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-dark);
+        }
+
+        .favorite-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .favorite-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .results-info {
+            font-weight: 500;
+        }
+
+        .sort-by {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-by select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .mobile-filter-btn {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 50px 0 30px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Active Filters */
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f7ff;
+            border-radius: 10px;
+        }
+
+        .active-filter {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .active-filter i {
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .filters-sidebar {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 320px;
+                height: 100vh;
+                z-index: 1000;
+                overflow-y: auto;
+                transition: var(--transition);
+            }
+
+            .filters-sidebar.active {
+                left: 0;
+            }
+
+            .mobile-filter-btn {
+                display: flex;
+            }
+
+            .filter-controls {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-header {
+                padding: 60px 0 30px;
+            }
+
+            .products-header h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+
+
+
+
+
+
+
+    <!-- ÜST BAR -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-links">
+                <a href="catdirilma.html">Çatdırılma</a>
+                <a href="geri .html">Geri qaytarılma</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <a href="index.html" class="logo">RISGroup</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Ana səhifə</a></li>
+                <li><a href="#">Məhsullar</a></li>
+                <li><a href="isler.html">Görülən işlər</a></li>
+                <li><a href="about.html">Haqqımızda</a></li>
+                <li><a href="elaqe.html">Əlaqə</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Məhsul axtar...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+
+
+                <a href="favori.html" id="wishlist-btn1">
+                    <i class="far fa-heart"></i>
+
+                </a>
+                <a href="sebet.html" id="cart-btn1">
+                    <i class="fas fa-shopping-cart"></i>
+
+                </a>
+
+
+
+                <button class="btn btn-primary" id="login-btn">Giriş / Qeydiyyat</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="nav-links">
+            <li><a href="index.html">Ana səhifə</a></li>
+            <li><a href="#">Məhsullar</a></li>
+            <li><a href="isler.html">Görülən işlər</a></li>
+            <li><a href="about.html">Haqqımızda</a></li>
+            <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- Header -->
+    <header class="products-header">
+        <div class="container">
+            <h1><i class="fas fa-gem"></i> Mərmər & Kafel Kolleksiyası</h1>
+            <p>Keyfiyyətli təbii daş və keramika məhsullarımızla yaşayış və iş məkanlarınıza lüks və zövq qatın</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filter-controls">
+            <div class="results-info">
+                <i class="fas fa-cubes"></i> <span id="productCount">8</span> məhsul tapıldı
+            </div>
+            <div class="sort-by">
+                <span>Sırala:</span>
+                <select id="sortSelect">
+                    <option value="newest">Ən yenilər</option>
+                    <option value="price-low">Ucuzdan bahaya</option>
+                    <option value="price-high">Bahadan ucuza</option>
+                    <option value="popular">Ən çox satılanlar</option>
+                </select>
+            </div>
+            <div class="mobile-filter-btn" id="mobileFilterBtn">
+                <i class="fas fa-filter"></i>
+                Filtrlər
+            </div>
+        </div>
+
+        <div id="activeFilters" class="active-filters"></div>
+
+        <div class="products-container">
+            <div class="filters-sidebar" id="filtersSidebar">
+                <div class="filter-section">
+                    <div class="filter-title">
+                        <i class="fas fa-layer-group"></i>
+                        <h3>Kateqoriya</h3>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-all" checked data-filter="category" data-value="all">
+                            <label for="category-all">Ümumi</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-marble" data-filter="category" data-value="marble">
+                            <label for="category-marble">Mərmər</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-tile" data-filter="category" data-value="tile">
+                            <label for="category-tile">Kafel</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-keramo" data-filter="category" data-value="keramo">
+                            <label for="category-keramo">Keramoqranit</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-granite" data-filter="category" data-value="granite">
+                            <label for="category-granite">Qranit</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-metalax" data-filter="category" data-value="metalax">
+                            <label for="category-metalax">Metlax</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-travertine" data-filter="category"
+                                data-value="travertine">
+                            <label for="category-travertine">Travertin</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">
+                        <i class="fas fa-shapes"></i>
+                        <h3>Tip</h3>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-plate" data-filter="type" data-value="plate">
+                            <label for="type-plate">Plitə</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-mosaic" data-filter="type" data-value="mosaic">
+                            <label for="type-mosaic">Mozaik</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-border" data-filter="type" data-value="border">
+                            <label for="type-border">Bordura</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-decor" data-filter="type" data-value="decor">
+                            <label for="type-decor">Dekor element</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-slab" data-filter="type" data-value="slab">
+                            <label for="type-slab">Slab</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">
+                        <i class="fas fa-globe-americas"></i>
+                        <h3>Ölkə</h3>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="country-italy" data-filter="country" data-value="italy">
+                            <label for="country-italy">İtaliya</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="country-spain" data-filter="country" data-value="spain">
+                            <label for="country-spain">İspaniya</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="country-turkey" data-filter="country" data-value="turkey">
+                            <label for="country-turkey">Türkiyə</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="country-china" data-filter="country" data-value="china">
+                            <label for="country-china">Çin</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="country-india" data-filter="country" data-value="india">
+                            <label for="country-india">Hindistan</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="country-iran" data-filter="country" data-value="iran">
+                            <label for="country-iran">İran</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">
+                        <i class="fas fa-ruler-combined"></i>
+                        <h3>Ölçü</h3>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="size-30x30" data-filter="size" data-value="30x30">
+                            <label for="size-30x30">30x30 cm</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size-60x60" data-filter="size" data-value="60x60">
+                            <label for="size-60x60">60x60 cm</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size-80x80" data-filter="size" data-value="80x80">
+                            <label for="size-80x80">80x80 cm</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size-120x60" data-filter="size" data-value="120x60">
+                            <label for="size-120x60">120x60 cm</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size-120x120" data-filter="size" data-value="120x120">
+                            <label for="size-120x120">120x120 cm</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size-custom" data-filter="size" data-value="custom">
+                            <label for="size-custom">Fərqli ölçülər</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-reset" id="filterReset">
+                    <i class="fas fa-redo"></i>
+                    Filtrləri sıfırla
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <div class="pagination">
+            <div class="page-btn"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">4</div>
+            <div class="page-btn">5</div>
+            <div class="page-btn"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RIS Group</h3>
+                    <p>Yüksək keyfiyyətli mərmər məhsullarının istehsalı və satışı ilə məşğul olan lider şirkət. 15
+                        illik təcrübə.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Sürətli Keçidlər</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ana Səhifə</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Haqqımızda</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xidmətlər</a></li>
+                        <li><a href="elaqe.html"><i class="fas fa-chevron-right"></i> Əlaqə</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Məhsullar</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Premium Mərmər</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Travertin</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mərmər Plitələr</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dekorativ Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xüsusi Sifarişlər</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Əlaqə</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bakı şəhəri, Nərimanov r-nu, M.Ə.Rəsulzadə küç. 84</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+994 55 265 49 67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@risgroup.az</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>B.e - Ş. 09:00 - 19:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 RIS Group. Bütün hüquqlar qorunur BY DIP ACADEMY</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        // Product data
+        const products = [
+            {
+                id: 1,
+                name: "Carrara Ağ Mərmər Plitə",
+                category: "marble",
+                type: "plate",
+                country: "italy",
+                size: "60x60",
+                price: "85.00",
+                oldPrice: "95.00",
+                badge: "YENİ",
+                image: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Mərmər",
+                categoryIcon: "fas fa-gem"
+            },
+            {
+                id: 2,
+                name: "Bej Travertin Kafel Kolleksiyası",
+                category: "tile",
+                type: "plate",
+                country: "turkey",
+                size: "30x60",
+                price: "28.50",
+                oldPrice: "",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Kafel",
+                categoryIcon: "fas fa-border-style"
+            },
+            {
+                id: 3,
+                name: "Absolut Qara Qranit Plitə",
+                category: "granite",
+                type: "slab",
+                country: "india",
+                size: "120x60",
+                price: "120.00",
+                oldPrice: "150.00",
+                badge: "ENDİRİM 20%",
+                image: "https://images.unsplash.com/photo-1622372738946-62e02505feb3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Qranit",
+                categoryIcon: "fas fa-mountain"
+            },
+            {
+                id: 4,
+                name: "Veneziya Mərmər Mozaik Paneli",
+                category: "mosaic",
+                type: "mosaic",
+                country: "italy",
+                size: "30x30",
+                price: "42.50",
+                oldPrice: "",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1595425970377-2d8d3a1f1e0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Mozaik",
+                categoryIcon: "fas fa-th"
+            },
+            {
+                id: 5,
+                name: "Mataxite Keramoqranit Plitə",
+                category: "keramo",
+                type: "plate",
+                country: "spain",
+                size: "80x80",
+                price: "32.75",
+                oldPrice: "",
+                badge: "ƏLA",
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Keramoqranit",
+                categoryIcon: "fas fa-drafting-compass"
+            },
+            {
+                id: 6,
+                name: "Noce Travertin Təbii Daş",
+                category: "travertine",
+                type: "plate",
+                country: "iran",
+                size: "60x40",
+                price: "68.90",
+                oldPrice: "",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1595437193391-274d0b1b3b1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Travertin",
+                categoryIcon: "fas fa-palette"
+            },
+            {
+                id: 7,
+                name: "Qızılı Metlax Keramika",
+                category: "metalax",
+                type: "slab",
+                country: "china",
+                size: "120x60",
+                price: "45.99",
+                oldPrice: "54.10",
+                badge: "ENDİRİM 15%",
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Metlax",
+                categoryIcon: "fas fa-fire"
+            },
+            {
+                id: 8,
+                name: "Rəngli Keramika Bordur",
+                category: "tile",
+                type: "border",
+                country: "turkey",
+                size: "7.5x30",
+                price: "8.75",
+                oldPrice: "",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1595425970377-2d8d3a1f1e0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                categoryName: "Kafel",
+                categoryIcon: "fas fa-border-style"
+            }
+        ];
+
+        // Filter state
+        let activeFilters = {
+            category: [],
+            type: [],
+            country: [],
+            size: []
+        };
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const productCount = document.getElementById('productCount');
+        const activeFiltersContainer = document.getElementById('activeFilters');
+        const filterReset = document.getElementById('filterReset');
+        const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+        const filtersSidebar = document.getElementById('filtersSidebar');
+
+        // Initialize the page
+        function initPage() {
+            renderProducts(products);
+            setupEventListeners();
+        }
+
+        // Render products to the grid
+        function renderProducts(productsToRender) {
+            productsGrid.innerHTML = '';
+
+            if (productsToRender.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="no-results" style="grid-column: 1 / -1; text-align: center; padding: 50px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--light-gray); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--dark);">Uyğun məhsul tapılmadı</h3>
+                        <p style="color: var(--gray);">Seçdiyiniz filtr kriteriyalarına uyğun məhsul tapılmadı. Zəhmət olmasa filtr seçimlərini dəyişin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            productsToRender.forEach(product => {
+                const productElement = `
+                    <div class="product-card" 
+                         data-category="${product.category}" 
+                         data-type="${product.type}" 
+                         data-country="${product.country}" 
+                         data-size="${product.size}">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-category">
+                                <i class="${product.categoryIcon}"></i> ${product.categoryName}
+                            </div>
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-specs">
+                                <div class="spec">
+                                    <i class="fas fa-ruler"></i>
+                                    <span>${product.size} cm</span>
+                                </div>
+                                <div class="spec">
+                                    <i class="fas fa-globe"></i>
+                                    <span>${getCountryName(product.country)}</span>
+                                </div>
+                                <div class="spec">
+                                    <i class="fas fa-box"></i>
+                                    <span>${getTypeName(product.type)}</span>
+                                </div>
+                            </div>
+                            <div class="product-price">
+                                <div class="price">${product.price} AZN/m²</div>
+                                ${product.oldPrice ? `<div class="old-price">${product.oldPrice} AZN</div>` : ''}
+                            </div>
+                            <div class="product-actions">
+                                <div class="add-to-cart">Səbətə at</div>
+                                <div class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productsGrid.innerHTML += productElement;
+            });
+
+            productCount.textContent = productsToRender.length;
+        }
+
+        // Get human-readable country name
+        function getCountryName(countryCode) {
+            const countries = {
+                'italy': 'İtaliya',
+                'spain': 'İspaniya',
+                'turkey': 'Türkiyə',
+                'china': 'Çin',
+                'india': 'Hindistan',
+                'iran': 'İran'
+            };
+            return countries[countryCode] || countryCode;
+        }
+
+        // Get human-readable type name
+        function getTypeName(typeCode) {
+            const types = {
+                'plate': 'Plitə',
+                'mosaic': 'Mozaik',
+                'border': 'Bordura',
+                'decor': 'Dekor',
+                'slab': 'Slab'
+            };
+            return types[typeCode] || typeCode;
+        }
+
+        // Filter products based on active filters
+        function filterProducts() {
+            const filteredProducts = products.filter(product => {
+                // Check category filter
+                if (activeFilters.category.length > 0 && !activeFilters.category.includes('all') &&
+                    !activeFilters.category.includes(product.category)) {
+                    return false;
+                }
+
+                // Check type filter
+                if (activeFilters.type.length > 0 && !activeFilters.type.includes(product.type)) {
+                    return false;
+                }
+
+                // Check country filter
+                if (activeFilters.country.length > 0 && !activeFilters.country.includes(product.country)) {
+                    return false;
+                }
+
+                // Check size filter
+                if (activeFilters.size.length > 0 && !activeFilters.size.includes(product.size)) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            renderProducts(filteredProducts);
+            updateActiveFiltersDisplay();
+        }
+
+        // Update active filters display
+        function updateActiveFiltersDisplay() {
+            activeFiltersContainer.innerHTML = '';
+
+            // Add category filters
+            activeFilters.category.forEach(filter => {
+                if (filter === 'all') return;
+                const filterName = {
+                    'marble': 'Mərmər',
+                    'tile': 'Kafel',
+                    'keramo': 'Keramoqranit',
+                    'granite': 'Qranit',
+                    'metalax': 'Metlax',
+                    'travertine': 'Travertin'
+                }[filter] || filter;
+
+                activeFiltersContainer.innerHTML += `
+                    <div class="active-filter">
+                        ${filterName}
+                        <i class="fas fa-times" data-filter="category" data-value="${filter}"></i>
+                    </div>
+                `;
+            });
+
+            // Add type filters
+            activeFilters.type.forEach(filter => {
+                const filterName = {
+                    'plate': 'Plitə',
+                    'mosaic': 'Mozaik',
+                    'border': 'Bordura',
+                    'decor': 'Dekor',
+                    'slab': 'Slab'
+                }[filter] || filter;
+
+                activeFiltersContainer.innerHTML += `
+                    <div class="active-filter">
+                        ${filterName}
+                        <i class="fas fa-times" data-filter="type" data-value="${filter}"></i>
+                    </div>
+                `;
+            });
+
+            // Add country filters
+            activeFilters.country.forEach(filter => {
+                const filterName = getCountryName(filter);
+
+                activeFiltersContainer.innerHTML += `
+                    <div class="active-filter">
+                        ${filterName}
+                        <i class="fas fa-times" data-filter="country" data-value="${filter}"></i>
+                    </div>
+                `;
+            });
+
+            // Add size filters
+            activeFilters.size.forEach(filter => {
+                const filterName = {
+                    '30x30': '30x30 cm',
+                    '60x60': '60x60 cm',
+                    '80x80': '80x80 cm',
+                    '120x60': '120x60 cm',
+                    '120x120': '120x120 cm',
+                    'custom': 'Fərqli ölçü'
+                }[filter] || filter;
+
+                activeFiltersContainer.innerHTML += `
+                    <div class="active-filter">
+                        ${filterName}
+                        <i class="fas fa-times" data-filter="size" data-value="${filter}"></i>
+                    </div>
+                `;
+            });
+
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.active-filter i').forEach(icon => {
+                icon.addEventListener('click', function () {
+                    const filterType = this.dataset.filter;
+                    const value = this.dataset.value;
+                    removeFilter(filterType, value);
+                });
+            });
+        }
+
+        // Add a filter
+        function addFilter(filterType, value) {
+            // For category, handle "all" specially
+            if (filterType === 'category' && value === 'all') {
+                activeFilters.category = ['all'];
+                // Uncheck other category checkboxes
+                document.querySelectorAll('.filter-options input[data-filter="category"]').forEach(checkbox => {
+                    if (checkbox.id !== 'category-all') {
+                        checkbox.checked = false;
+                    }
+                });
+            } else if (filterType === 'category') {
+                // If adding a specific category, remove "all"
+                activeFilters.category = activeFilters.category.filter(f => f !== 'all');
+                // Uncheck "all" if it was checked
+                document.getElementById('category-all').checked = false;
+
+                if (!activeFilters.category.includes(value)) {
+                    activeFilters.category.push(value);
+                }
+            } else {
+                if (!activeFilters[filterType].includes(value)) {
+                    activeFilters[filterType].push(value);
+                }
+            }
+
+            filterProducts();
+        }
+
+        // Remove a filter
+        function removeFilter(filterType, value) {
+            activeFilters[filterType] = activeFilters[filterType].filter(f => f !== value);
+
+            // Update checkbox state
+            const checkbox = document.querySelector(`.filter-options input[data-filter="${filterType}"][data-value="${value}"]`);
+            if (checkbox) {
+                checkbox.checked = false;
+            }
+
+            // If no category selected, show all
+            if (filterType === 'category' && activeFilters.category.length === 0) {
+                document.getElementById('category-all').checked = true;
+                activeFilters.category = ['all'];
+            }
+
+            filterProducts();
+        }
+
+        // Reset all filters
+        function resetFilters() {
+            activeFilters = {
+                category: ['all'],
+                type: [],
+                country: [],
+                size: []
+            };
+
+            // Uncheck all filter checkboxes except "all" category
+            document.querySelectorAll('.filter-options input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // Check "all" category
+            document.getElementById('category-all').checked = true;
+
+            filterProducts();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filter checkboxes
+            document.querySelectorAll('.filter-options input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function () {
+                    const filterType = this.dataset.filter;
+                    const value = this.dataset.value;
+
+                    if (this.checked) {
+                        addFilter(filterType, value);
+                    } else {
+                        removeFilter(filterType, value);
+                    }
+                });
+            });
+
+            // Reset filters button
+            filterReset.addEventListener('click', resetFilters);
+
+            // Mobile filter button
+            mobileFilterBtn.addEventListener('click', () => {
+                filtersSidebar.classList.toggle('active');
+            });
+
+            // Close sidebar when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!filtersSidebar.contains(e.target) &&
+                    !mobileFilterBtn.contains(e.target) &&
+                    filtersSidebar.classList.contains('active')) {
+                    filtersSidebar.classList.remove('active');
+                }
+            });
+
+            // Add to cart buttons
+            productsGrid.addEventListener('click', function (e) {
+                if (e.target.classList.contains('add-to-cart')) {
+                    const productCard = e.target.closest('.product-card');
+                    const productName = productCard.querySelector('.product-name').textContent;
+                    alert(`"${productName}" səbətə əlavə edildi!`);
+                }
+            });
+
+            // Favorite buttons
+            productsGrid.addEventListener('click', function (e) {
+                if (e.target.closest('.favorite-btn')) {
+                    const icon = e.target.closest('.favorite-btn').querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.replace('far', 'fas');
+                        icon.style.color = 'var(--primary)';
+                    } else {
+                        icon.classList.replace('fas', 'far');
+                        icon.style.color = '';
+                    }
+                }
+            });
+        }
+
+        // Initialize the page when loaded
+        window.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+
+</html>

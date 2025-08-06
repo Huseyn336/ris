@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RİS Group MMC - Haqqımızda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .about-header h1 {
+            font-size: 2.5rem;
+            color: #6a5acd;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .about-header p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #444;
+        }
+        
+        .about-features {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .feature-icon {
+            color: #6a5acd;
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+        
+        .feature-content h3 {
+            color: #2c2c54;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .feature-content p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .materials-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+        
+        .materials-section h2 {
+            color: #6a5acd;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .material-item {
+            text-align: center;
+            padding: 20px;
+            background: #f5f6fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .material-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .material-icon {
+            font-size: 2rem;
+            color: #6a5acd;
+            margin-bottom: 15px;
+        }
+        
+        .material-item h3 {
+            color: #2c2c54;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-header h1 {
+                font-size: 2rem;
+            }
+            
+            .materials-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+
+
+
+
+
+
+
+
+  :root {
+            --primary: #6a5acd;
+            --primary-dark: #5649b0;
+            --secondary: #d4af37;
+            --dark: #2c2c54;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ÜST BAR */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .top-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons a {
+            margin-left: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 38px;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 50px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            padding-right: 40px;
+            width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 25px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .hamburger-menu span {
+            height: 3px;
+            width: 100%;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 98px;
+            left: -300px;
+            width: 280px;
+            height: calc(100vh - 98px);
+            background: white;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu .nav-links {
+            flex-direction: column;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .mobile-menu .nav-links {
+                display: flex !important;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+        }
+
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-links a i {
+            width: 20px;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: flex;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            .categories-sidebar,
+            .slider-container,
+            .ads-sidebar {
+                width: 100%;
+            }
+
+            .category-header {
+                cursor: pointer;
+            }
+
+            .category-toggle {
+                display: block;
+            }
+
+            .slider-additional {
+                display: block;
+            }
+
+            .logo {
+                margin-left: 54px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                display: none;
+            }
+
+            .nav-icons {
+                gap: 15px;
+                margin-right: 17px;
+            }
+
+            .slider-container {
+                height: 300px;
+            }
+
+            .product-card {
+                max-width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+         
+
+            .social-icons {
+                margin: 0 auto;
+            }
+
+            .nav-icons .btn-primary {
+                display: none;
+            }
+
+            .slider-container {
+                height: 250px;
+            }
+
+            .status-circle {
+                width: 50px;
+                height: 50px;
+            }
+
+            .status-circle img {
+                width: 20px;
+                height: 20px;
+            }
+
+            .status-text {
+                font-size: 0.65rem;
+            }
+        }
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+
+
+
+ <!-- ÜST BAR -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-links">
+                <a href="catdirilma.html">Çatdırılma</a>
+                <a href="geri .html">Geri qaytarılma</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <a href="#" class="logo">RISGroup</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Ana səhifə</a></li>
+                <li><a href="#">Məhsullar</a></li>
+                <li><a href="isler.html">Görülən işlər</a></li>
+                <li><a href="about.html">Haqqımızda</a></li>
+                <li><a href="elaqe.html">Əlaqə</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Məhsul axtar...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <a href="#" id="wishlist-btn">
+                    <i class="far fa-heart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="#" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+              
+                <button class="btn btn-primary" id="login-btn">Giriş / Qeydiyyat</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="nav-links">
+            <li><a href="index.html">Ana səhifə</a></li>
+            <li><a href="#">Məhsullar</a></li>
+            <li><a href="isler.html">Görülən işlər</a></li>
+            <li><a href="about.html">Haqqımızda</a></li>
+            <li><a href="elaqe.html">Əlaqə</a></li>
+            <!-- Additional main pages -->
+      
+        </ul>
+    </div>
+
+
+
+
+
+
+
+
+    <div class="about-container">
+        <div class="about-header">
+            <h1>RİS Group MMC Haqqında</h1>
+            <p>Peşəkarlıq və keyfiyyət ənənəsi ilə daş məmulatları sahəsində lider</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <p>RİS Group MMC olaraq bir çox layihələrdə öz imzamızı atmaqdan qürur duyuruq. Şirkətimiz müştərilərimizə dizayn, layihələndirmə, mühəndislik xidməti təklif edir.</p>
+                
+                <p>Əsas təyinat olaraq mərmər, qranit, travertin, keramoqranit və s. daş məhsullarının satışını, təmiri və quraşdırılması üzrə işçilik xidmətini həyata keçirir.</p>
+                
+                <p>Peşəkar komandamızla sizin istək və təkliflərinizə uyğun olaraq ofis, villa, bağ evi, xüsusi bina və digər işlərinizi yüksək keyfiyyətdə təmirini və tikintisini həyata keçirdirik.</p>
+                
+                <div class="materials-section">
+                    <h2>İstifadə etdiyimiz materiallar</h2>
+                    <p>İşlərimizdə həm yerli, həm də xarici firmaların yüksək keyfiyyətli istehsalı olan materiallardan istifadə edirik.</p>
+                    
+                    <div class="materials-grid">
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h3>Mərmər</h3>
+                        </div>
+                        
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="fas fa-mountain"></i>
+                            </div>
+                            <h3>Qranit</h3>
+                        </div>
+                        
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h3>Travertin</h3>
+                        </div>
+                        
+                        <div class="material-item">
+                            <div class="material-icon">
+                                <i class="fas fa-tile"></i>
+                            </div>
+                            <h3>Keramoqranit</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-features">
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-drafting-compass"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Dizayn və Layihələndirmə</h3>
+                            <p>Müştərilərimizin istəklərinə uyğun unikal dizayn həlləri təqdim edirik.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Peşəkar Quraşdırma</h3>
+                            <p>Təcrübəli ustalarımız daş məmulatlarının quraşdırılmasını yüksək keyfiyyətdə həyata keçirir.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Xüsusi Həllər</h3>
+                            <p>Villa, bağ evi və xüsusi binalar üçün fərdi dizayn və təmir həlləri təklif edirik.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Keyfiyyət Zəmanəti</h3>
+                            <p>İstifadə etdiyimiz bütün materiallar yüksək keyfiyyət standartlarına cavab verir.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RIS Group</h3>
+                    <p>Yüksək keyfiyyətli mərmər məhsullarının istehsalı və satışı ilə məşğul olan lider şirkət. 15
+                        illik təcrübə.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Sürətli Keçidlər</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Ana Səhifə</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> Haqqımızda</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xidmətlər</a></li>
+                        <li><a href="elaqe.html"><i class="fas fa-chevron-right"></i> Əlaqə</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Məhsullar</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Premium Mərmər</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Travertin</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mərmər Plitələr</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dekorativ Məhsullar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Xüsusi Sifarişlər</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Əlaqə</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bakı şəhəri, Nərimanov r-nu, M.Ə.Rəsulzadə küç. 84</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+994 55 265 49 67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@risgroup.az</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>B.e - Ş. 09:00 - 19:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 RIS Group. Bütün hüquqlar qorunur BY DIP ACADEMY</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+<script>   // 1. Hamburger menu
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            if (hamburgerMenu && mobileMenu) {
+                hamburgerMenu.addEventListener('click', () => {
+                    hamburgerMenu.classList.toggle('active');
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+</script>
+
+
+
+</body>
+</html>
